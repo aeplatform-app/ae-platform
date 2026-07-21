@@ -1,0 +1,39 @@
+[build]
+  publish = "public"
+  command = "echo static-coming-soon"
+
+[[redirects]]
+  from = "/jobcenter"
+  to = "/jobcenter/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/jobcenter/"
+  to = "/jobcenter/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/status"
+  to = "/status/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/status/"
+  to = "/status/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "no-store, no-cache, must-revalidate, max-age=0"
+    Pragma = "no-cache"
+    Expires = "0"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'none'; connect-src 'none'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"

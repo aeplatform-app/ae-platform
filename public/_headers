@@ -1,0 +1,16 @@
+/*
+  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
+  Pragma: no-cache
+  Expires: 0
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'none'; connect-src 'none'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+/og-image.png
+  Cache-Control: public, max-age=3600
+  Content-Type: image/png
+
+/og-image-iphone.png
+  Cache-Control: public, max-age=3600
+  Content-Type: image/png
