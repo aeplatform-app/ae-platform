@@ -1,0 +1,367 @@
+/* UAOS shared presentation system. Identical for both sites; product colour tokens only. */
+:root{color-scheme:dark}
+body.uaos-unified{--ui-accent:#b9a6ff;--ui-soft:#b9a6ff12;--ui-bg:#111316;--ui-panel:#191c21;--ui-line:#353b44;--ui-text:#f3f4f6;--ui-muted:#b5bdc9;background:var(--ui-bg)!important;color:var(--ui-text)!important;font-family:Arial,"Segoe UI",sans-serif;font-size:16px;line-height:1.65}
+body.uaos-commander{--ui-accent:#83dccc;--ui-soft:#83dccc12}
+body.uaos-unified .container{width:min(1280px,calc(100% - 64px))!important;max-width:1280px!important;margin-inline:auto!important;padding-inline:0!important}
+body.uaos-unified :is(h1,h2,h3,p,li,a){word-break:normal;overflow-wrap:break-word}
+body.uaos-unified :is(h1,h2,h3){color:var(--ui-text)!important;text-wrap:balance}
+body.uaos-unified h1,html body.uaos-unified :is(.music-copy,.hero-copy,.commander-copy,.pricing-hero) h1{font-size:clamp(36px,3.6vw,56px)!important;line-height:1.13!important;font-weight:650!important;letter-spacing:-.035em!important;margin:16px 0 22px!important;max-width:22ch!important}
+body.uaos-unified h2{font-size:clamp(27px,2.5vw,36px)!important;line-height:1.25!important;letter-spacing:-.02em!important}
+body.uaos-unified h3{font-size:21px!important;line-height:1.4!important;letter-spacing:normal!important}
+body.uaos-unified :is(.lead,.sectionlead){font-size:18px!important;line-height:1.75!important;color:var(--ui-muted)!important;max-width:62ch!important}
+body.uaos-unified :is(.eyebrow,.agent-index){color:var(--ui-accent)!important;font:600 12px/1.5 Arial,sans-serif!important;letter-spacing:.1em!important}
+body.uaos-unified .topbar{background:#111316f5!important;border-bottom:1px solid var(--ui-line)!important;box-shadow:none!important}
+body.uaos-unified .nav{min-height:76px!important;gap:20px!important}
+body.uaos-unified .brand-master-logo{width:164px!important;height:auto!important;max-width:164px!important}
+body.uaos-unified .navlinks a{font-size:14px!important;color:var(--ui-muted)!important}
+body.uaos-unified .brand-product-tag{color:var(--ui-accent)!important;background:var(--ui-soft)!important;border-color:var(--ui-line)!important}
+body.uaos-unified :is(.hero:not(.gift-hero),.music-hero,.commander-hero,.product-music-hero){background:var(--ui-bg)!important;min-height:0!important;padding:0!important;overflow:visible!important}
+body.uaos-unified :is(.hero,.music-hero,.commander-hero)::before{display:none!important}
+body.uaos-unified :is(.heroGrid,.music-hero-grid,.commander-hero-grid){display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:64px!important;align-items:center!important;padding:64px 0 56px!important;min-height:0!important}
+body.uaos-unified :is(.heroGrid,.music-hero-grid,.commander-hero-grid)>*{min-width:0!important;width:auto!important;max-width:100%!important}
+body.uaos-unified :is(.music-agent-shot,.commander-hero-shot){margin:0!important;background:var(--ui-panel)!important;border:1px solid var(--ui-line)!important;border-radius:16px!important;box-shadow:none!important;overflow:hidden}
+body.uaos-unified :is(.music-agent-shot,.commander-hero-shot)>img{width:100%;height:auto;display:block}
+body.uaos-unified .locale-brand-panel{min-height:340px!important;border:0!important;border-radius:0!important;background:var(--ui-panel)!important;gap:24px!important;padding:32px!important}
+body.uaos-unified .locale-brand-panel strong{font-size:28px!important;font-weight:600!important;color:var(--ui-text)!important}
+body.uaos-unified .locale-brand-panel img{width:240px!important;max-width:100%!important;height:auto!important}
+body.uaos-unified :is(.music-tagline,.commander-tagline){display:inline-block!important;background:transparent!important;border:0!important;border-inline-start:2px solid var(--ui-accent)!important;border-radius:0!important;color:var(--ui-muted)!important;box-shadow:none!important;padding:0 14px!important;font-size:14px!important;line-height:1.6!important;margin:4px 0 22px!important;white-space:normal!important}
+body.uaos-unified .actions{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:12px!important;margin:20px 0!important;width:auto!important}
+html body.uaos-unified .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:46px!important;min-width:0!important;width:auto!important;max-width:100%!important;padding:11px 18px!important;border:1px solid #515a68!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;color:var(--ui-text)!important;font:600 14px/1.5 Arial,sans-serif!important;white-space:normal!important;text-decoration:none!important;transition:background .15s ease!important}
+html body.uaos-unified .btn.primary{background:var(--ui-accent)!important;border-color:var(--ui-accent)!important;color:#10171c!important}
+html body.uaos-unified .btn:hover{transform:none!important;background:#ffffff0c!important}
+html body.uaos-unified .btn.primary:hover{background:var(--ui-accent)!important;filter:brightness(1.08)}
+body.uaos-unified :is(a,button,summary,input,select):focus-visible{outline:3px solid var(--ui-accent)!important;outline-offset:4px!important}
+body.uaos-unified .btn[aria-disabled=true],body.uaos-unified .btn:disabled{background:#252932!important;border:1px dashed #75808f!important;color:#c6cdd7!important;cursor:not-allowed!important;filter:none!important}
+body.uaos-unified :is(.section,.edition-section,.brand-principles,.proof-section,.usecases-section,.mobile-section){padding-block:56px!important;border-color:var(--ui-line)!important;background:transparent!important}
+body.uaos-unified :is(.edition-card,.choice-card,.agent-card,.gov-card,.usecase-card,.proof-card,.fit-card,.boundary-card){background:var(--ui-panel)!important;border:1px solid var(--ui-line)!important;border-radius:12px!important;box-shadow:none!important;padding:26px!important;min-width:0!important;transform:none!important}
+body.uaos-unified :is(.edition-card.featured,.agent-card){border-top:2px solid var(--ui-accent)!important}
+body.uaos-unified :is(.edition-grid,.principles-grid,.proof-grid,.usecases-grid){gap:20px!important}
+body.uaos-unified .edition-price b{font-size:36px!important;line-height:1.3!important}
+body.uaos-unified footer{background:#0d0f12!important;border-top:1px solid var(--ui-line)!important;padding-block:36px!important}
+body.uaos-unified .footer-columns{gap:40px!important}
+html[dir=rtl] body.uaos-unified :is(h1,h2,h3){letter-spacing:0!important;line-height:1.4!important}
+html:lang(ja) body.uaos-unified :is(h1,h2),html:lang(zh) body.uaos-unified :is(h1,h2),html:lang(ko) body.uaos-unified :is(h1,h2){letter-spacing:0!important;line-height:1.35!important;line-break:strict}
+@media(max-width:1000px){body.uaos-unified :is(.heroGrid,.music-hero-grid,.commander-hero-grid){grid-template-columns:minmax(0,1fr)!important;gap:32px!important;padding-block:40px!important}body.uaos-unified h1{max-width:24ch!important}}
+@media(max-width:640px){body.uaos-unified .container{width:calc(100% - 36px)!important;max-width:calc(100% - 36px)!important}body.uaos-unified .nav{min-height:64px!important;gap:8px!important}body.uaos-unified .brand-master-logo{max-width:110px!important}html body.uaos-unified h1{font-size:34px!important;line-height:1.18!important}body.uaos-unified :is(.lead,.sectionlead){font-size:16px!important}body.uaos-unified :is(.heroGrid,.music-hero-grid,.commander-hero-grid){padding:32px 0!important;gap:24px!important}body.uaos-unified .actions{flex-direction:column!important}body.uaos-unified .actions .btn{width:100%!important}body.uaos-unified .locale-brand-panel{min-height:230px!important}body.uaos-unified :is(.section,.edition-section,.brand-principles){padding-block:36px!important}body.uaos-unified :is(.edition-grid,.principles-grid,.proof-grid,.usecases-grid){grid-template-columns:minmax(0,1fr)!important}body.uaos-unified .lang-picker summary,body.uaos-unified .mobilemenu summary{min-height:44px!important}}
+@media(prefers-reduced-motion:reduce){body.uaos-unified *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){body.uaos-unified .btn,body.uaos-unified .btn.primary{background:ButtonFace!important;color:ButtonText!important;border-color:ButtonText!important}}
+
+/* Final shared refinements: compact mobile typography and footer hierarchy. */
+body.uaos-unified footer h3{font-size:15px!important;line-height:1.5!important}
+@media(max-width:640px){html body.uaos-unified :is(.music-copy,.hero-copy,.commander-copy,.pricing-hero) h1{font-size:34px!important;line-height:1.25!important}html[dir=rtl] body.uaos-unified :is(.music-copy,.hero-copy,.commander-copy,.pricing-hero) h1{line-height:1.4!important}}
+
+body.uaos-unified{--bg:var(--ui-bg);--panel:var(--ui-panel);--line:var(--ui-line);--text:var(--ui-text);--muted:var(--ui-muted);--cmd-accent:var(--ui-accent);--cmd-accent-2:var(--ui-accent);--cmd-accent-soft:var(--ui-soft);--cmd-glow:transparent;--pink:var(--ui-accent);--purple:var(--ui-accent);--uaos-accent:var(--ui-accent)}
+
+/* Shared language control across both original navigation implementations. */
+body.uaos-unified :is(.lang-picker summary,.global-language-trigger){background:var(--ui-panel)!important;color:var(--ui-text)!important;border:1px solid var(--ui-line)!important;border-radius:8px!important;box-shadow:none!important;font:600 13px/1.5 Arial,sans-serif!important;min-height:38px!important;padding:8px 12px!important}
+body.uaos-unified :is(.lang-dropdown,.global-language-menu){background:var(--ui-panel)!important;border:1px solid var(--ui-line)!important;border-radius:12px!important;box-shadow:none!important;scrollbar-color:var(--ui-accent) var(--ui-panel)!important}
+body.uaos-unified :is(.lang-dropdown,.global-language-menu) a{color:var(--ui-text)!important;border-radius:6px!important;font-size:13px!important}
+body.uaos-unified :is(.lang-dropdown,.global-language-menu) a:hover{background:var(--ui-soft)!important;color:var(--ui-accent)!important}
+
+body.uaos-unified .mobilemenu nav{background:var(--ui-panel)!important;border:1px solid var(--ui-line)!important;border-radius:12px!important;box-shadow:none!important}body.uaos-unified .mobilemenu nav a{color:var(--ui-text)!important;font-size:14px!important;min-height:44px!important}
+
+/* UAOS REVIEW FIX 20261026 — shared system (identical on both sites) */
+body.uaos-unified h1,html body.uaos-unified :is(.music-copy,.hero-copy,.commander-copy,.pricing-hero) h1{font-size:clamp(30px,2.6vw,42px)!important;line-height:1.16!important;letter-spacing:-.02em!important}
+body.uaos-unified h2{font-size:clamp(22px,1.9vw,30px)!important}
+body.uaos-unified h3{font-size:19px!important}
+body.uaos-unified :is(.lead,.sectionlead){font-size:17px!important}
+body.uaos-unified .locale-brand-panel strong{font-size:24px!important}
+body.uaos-unified .edition-price b{font-size:30px!important}
+body.uaos-unified :is(.price-tag,.brand-product-tag,.eyebrow,.mobile-copy){white-space:normal!important;max-width:100%!important;min-width:0!important;overflow-wrap:anywhere!important}
+body.uaos-unified :is(li,h1,h2,h3,p){min-width:0;overflow-wrap:anywhere}
+body.uaos-unified :is(img,video,svg,iframe){max-width:100%;height:auto}
+@media(max-width:640px){html body.uaos-unified h1,html body.uaos-unified :is(.music-copy,.hero-copy,.commander-copy,.pricing-hero) h1{font-size:28px!important;line-height:1.22!important}html[dir=rtl] body.uaos-unified h1{line-height:1.4!important}body.uaos-unified h2{font-size:22px!important}body.uaos-unified :is(.lead,.sectionlead){font-size:16px!important}}
+@media(max-width:400px){body.uaos-unified .brand{min-width:0!important;flex-shrink:1!important}body.uaos-unified .brand-product-tag{font-size:11px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}body.uaos-unified *,body.uaos-unified *::before,body.uaos-unified *::after{animation:none!important;transition:none!important}body.uaos-unified video[autoplay]{animation:none}}
+body.uaos-unified details:not(.lang-picker){max-width:100%!important;box-sizing:border-box!important;min-width:0!important}body.uaos-unified summary{overflow-wrap:anywhere}
+@media(min-width:641px) and (max-width:1200px){body.uaos-unified .nav{min-width:0!important}body.uaos-unified .navlinks{flex-wrap:wrap!important;min-width:0!important;flex-shrink:1!important;row-gap:4px!important;column-gap:14px!important}body.uaos-unified .navlinks a{font-size:13px!important}}
+/* product token: Music (aeplatform.app) */body.uaos-unified{--ui-accent:#b9a6ff;--ui-soft:#b9a6ff14}
+
+/* UAOS V6 LOCAL OWNER-LOCKED DESIGN UPDATE — ALL EXISTING LOCALE PAGES
+   Commercial/legal text untouched. This is a non-deploy candidate.
+   Font families are preferred only: install/self-host with permitted licensing
+   and a privacy review before production; system fallback remains usable. */
+body.uaos-unified {
+  font-family:"DM Sans","Segoe UI",Arial,sans-serif!important;
+  font-size:16px!important;line-height:1.65!important;
+}
+html[lang^="ar"] body.uaos-unified,
+html[lang^="fa"] body.uaos-unified,
+html[lang^="ur"] body.uaos-unified,
+html[lang^="ps"] body.uaos-unified,
+html[lang^="sd"] body.uaos-unified,
+html[lang^="ckb"] body.uaos-unified,
+html[lang^="ug"] body.uaos-unified {
+  font-family:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",Arial,sans-serif!important;
+}
+body.uaos-unified h1,
+html body.uaos-unified :is(.music-copy,.hero-copy,.commander-copy,.pricing-hero) h1 {
+  font-size:clamp(32px,3.55vw,51px)!important;
+  font-weight:650!important;line-height:1.16!important;
+  letter-spacing:-.018em!important;
+  white-space:normal!important;max-width:100%!important;
+  overflow-wrap:break-word!important;
+}
+body.uaos-unified h2 {font-size:clamp(26px,2.4vw,35px)!important;font-weight:600!important;line-height:1.25!important}
+body.uaos-unified h3 {font-size:clamp(19px,1.6vw,23px)!important;font-weight:600!important}
+body.uaos-unified :is(.navlinks a,.mobilemenu nav a,.lang-picker summary) {font-size:15px!important}
+body.uaos-unified :is(.btn,.button,button:not(.icon-only),.cta) {min-height:44px}
+body.uaos-unified :is(.lead,.sectionlead) {font-size:clamp(16px,1.2vw,18px)!important;line-height:1.65!important}
+body.uaos-unified :is(.lang-dropdown,.global-language-menu) a{font-size:14px!important;min-height:38px}
+body.uaos-unified img.brand-master-logo{object-fit:contain!important}
+html[dir="rtl"] body.uaos-unified h1{letter-spacing:normal!important;line-height:1.35!important}
+@media(max-width:640px){
+ body.uaos-unified h1,
+ html body.uaos-unified :is(.music-copy,.hero-copy,.commander-copy,.pricing-hero) h1{font-size:clamp(29px,7.2vw,36px)!important;line-height:1.24!important}
+ body.uaos-unified h2{font-size:clamp(24px,6vw,29px)!important}
+ body.uaos-unified :is(.navlinks a,.mobilemenu nav a,.lang-picker summary){font-size:15px!important}
+}
+@media (prefers-reduced-motion:reduce){body.uaos-unified *,body.uaos-unified *::before,body.uaos-unified *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+body.uaos-unified.uaos-music{--ui-accent:#b9a6ff!important;--ui-soft:#b9a6ff14!important}
+
+/* UAOS V8 / OWNER DESIGN LOCK / OFFLINE REVIEW ONLY
+   Implemented as a CSS-only delta across both sites. No changes to HTML,
+   locale paths, claims, forms, payment, scripts, logos or media bytes.
+   Reference: owner V5 visual acceptance (balanced layout, original brand,
+   red/black Commander, purple/black Music, restrained modern sans).
+   This is not an assertion that the real app has passed runtime QA. */
+body.uaos-unified{
+  --owner-bg:#0b0b10;
+  --owner-panel:#16171d;
+  --owner-border:rgba(255,255,255,.14);
+  --owner-text:#f3f1f4;
+  background:var(--owner-bg)!important;
+  color:var(--owner-text)!important;
+  font-family:"DM Sans","Segoe UI",Arial,sans-serif!important;
+  font-size:16px!important;line-height:1.65!important;
+}
+body.uaos-unified.uaos-commander{
+  --ui-accent:#f04455!important;--ui-soft:#f0445518!important;
+  --cmd-accent:#f04455!important;--cmd-glow:rgba(240,68,85,.22)!important;
+  --uaos-accent:#f04455!important;--uaos-signal:#c998a0!important;
+}
+body.uaos-unified.uaos-music{
+  --ui-accent:#bd92ff!important;--ui-soft:#bd92ff18!important;
+  --uaos-accent:#bd92ff!important;--uaos-signal:#c4a7e8!important;
+}
+html:lang(ar) body.uaos-unified,html:lang(fa) body.uaos-unified,
+html:lang(ur) body.uaos-unified,html:lang(ps) body.uaos-unified,
+html:lang(sd) body.uaos-unified,html:lang(ckb) body.uaos-unified,
+html:lang(ug) body.uaos-unified{
+  font-family:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",Arial,sans-serif!important;
+}
+body.uaos-unified .topbar{
+  background:rgba(10,10,14,.96)!important;
+  border-bottom:1px solid var(--owner-border)!important;
+}
+/* The original logo asset remains visible in header, byte-identical.
+   Other master-logo repeats are presentation-only suppressed. */
+body.uaos-unified .footer-brand-block,
+body.uaos-unified .locale-brand-panel > img{
+  display:none!important;
+}
+body.uaos-unified .locale-brand-panel{
+  background:linear-gradient(135deg,rgba(255,255,255,.035),transparent 80%),var(--owner-panel)!important;
+  border:1px solid var(--owner-border)!important;
+  min-height:240px;
+}
+body.uaos-unified .locale-brand-panel strong{font-size:clamp(22px,2vw,28px)!important}
+/* identical geometry for both hero layouts while respecting natural text flow */
+@media(min-width:901px){
+ body.uaos-unified :is(.music-hero-grid,.commander-hero-grid){
+   display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+   align-items:center!important;gap:clamp(28px,3.7vw,58px)!important;
+   padding-block:clamp(52px,5.25vw,84px)!important;
+ }
+ body.uaos-unified :is(.music-agent-shot,.commander-hero-shot){
+   width:100%!important;min-width:0!important;min-height:360px!important;
+   aspect-ratio:542 / 410!important;
+   display:flex!important;align-items:stretch!important;justify-content:center!important;
+   overflow:hidden!important;border-radius:21px!important;
+   border:1px solid var(--owner-border)!important;
+   box-sizing:border-box!important;
+ }
+ body.uaos-unified :is(.music-agent-shot,.commander-hero-shot) .locale-brand-panel{
+   flex:1!important;width:100%!important;border:0!important;border-radius:0!important;
+ }
+}
+body.uaos-unified h1,
+body.uaos-unified :is(.music-copy,.hero-copy,.commander-copy,.pricing-hero) h1{
+ font-size:clamp(34px,3.55vw,51px)!important;
+ font-weight:600!important;
+ line-height:1.18!important;
+ letter-spacing:-.015em!important;
+ max-width:100%!important;white-space:normal!important;
+ overflow-wrap:break-word!important;text-wrap:balance;
+}
+body.uaos-unified h2{font-size:clamp(25px,2.4vw,35px)!important;font-weight:600!important;line-height:1.25!important}
+body.uaos-unified h3{font-size:clamp(19px,1.6vw,23px)!important;font-weight:600!important}
+body.uaos-unified :is(.lead,.sectionlead){font-size:clamp(16px,1.2vw,18px)!important;line-height:1.65!important}
+body.uaos-unified :is(.navlinks a,.mobilemenu nav a,.lang-picker summary){font-size:15px!important}
+body.uaos-unified :is(.btn,.button,.cta){min-height:46px!important;border-radius:12px!important}
+body.uaos-unified :is(.btn,.button,.cta):focus-visible,
+body.uaos-unified a:focus-visible,
+body.uaos-unified button:focus-visible{outline:3px solid #f7dc86!important;outline-offset:3px!important}
+body.uaos-unified.uaos-commander :is(.eyebrow,.agent-index,.card-badge){color:#f67a86!important}
+body.uaos-unified.uaos-music :is(.eyebrow,.agent-index,.card-badge){color:#c9adff!important}
+body.uaos-unified.uaos-commander :is(.commander-hero-shot,.commander-tagline){
+ border-color:rgba(240,68,85,.36)!important;
+ box-shadow:0 14px 45px rgba(88,0,13,.12)!important;
+}
+body.uaos-unified.uaos-commander :is(.hero,.music-hero,.commander-hero){
+ background:radial-gradient(ellipse at 80% 40%,rgba(200,28,53,.10),transparent 57%),var(--owner-bg)!important;
+}
+body.uaos-unified.uaos-music :is(.hero,.music-hero,.commander-hero){
+ background:radial-gradient(ellipse at 80% 40%,rgba(132,82,196,.12),transparent 58%),var(--owner-bg)!important;
+}
+@media(max-width:900px){
+ body.uaos-unified :is(.music-hero-grid,.commander-hero-grid){
+   display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+   gap:clamp(22px,5vw,38px)!important;padding-block:clamp(36px,7vw,54px)!important;
+ }
+ body.uaos-unified :is(.music-agent-shot,.commander-hero-shot){
+   width:100%!important;min-width:0!important;max-width:100%!important;
+   min-height:260px!important;overflow:hidden!important;border-radius:18px!important;
+   border:1px solid var(--owner-border)!important;
+ }
+}
+@media(max-width:640px){
+ body.uaos-unified h1,
+ body.uaos-unified :is(.music-copy,.hero-copy,.commander-copy,.pricing-hero) h1{
+   font-size:clamp(29px,7.5vw,37px)!important;line-height:1.25!important;
+ }
+ body.uaos-unified h2{font-size:clamp(24px,5.8vw,29px)!important}
+ body.uaos-unified :is(.lead,.sectionlead){font-size:16px!important}
+ body.uaos-unified :is(.music-agent-shot,.commander-hero-shot){min-height:240px!important}
+}
+html[dir="rtl"] body.uaos-unified h1{line-height:1.35!important;letter-spacing:normal!important}
+@media(prefers-reduced-motion:reduce){
+ body.uaos-unified *,body.uaos-unified *::before,body.uaos-unified *::after{animation:none!important;transition:none!important}
+}
+/* END OWNER V8 LOCK */
+
+
+/* UAOS WEBSITE V2 — integrated, reversible, visual-only layer 2026-11-17.
+ * Shares ORIGINAL site copy, links, locale routes, payment/registration code and approved archive logo.
+ * Intentional illustrative graphics; never claims screenshots are native captures.
+ * Not authorized for deployment or legal/translation acceptance. */
+:root { color-scheme:dark }
+html { scroll-behavior:smooth }
+body.uaos-unified {
+ --v2-accent:#b79bff; --v2-hi:#ded0ff; --v2-glow:rgba(133,83,222,.19);
+ --v2-surface:#101219; --v2-border:rgba(255,255,255,.12);
+ --owner-bg:#090a10; --owner-panel:#14161d; --owner-border:rgba(255,255,255,.13);
+ --ui-bg:#090a10; --ui-panel:#14161d; --ui-line:#2e323c; --ui-text:#f4f5f9; --ui-muted:#b7bac8;
+ background:radial-gradient(ellipse 68% 42% at 96% 9%,var(--v2-glow),transparent 75%),radial-gradient(ellipse 65% 36% at -8% 40%,rgba(74,79,107,.1),transparent 70%),#090a10!important;
+ color:#f4f5f9!important;
+ font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
+ -webkit-font-smoothing:antialiased;
+}
+body.uaos-commander { --v2-accent:#ff6c7d; --v2-hi:#ffd2d4;--v2-glow:rgba(184,42,64,.17);--ui-accent:#ff6c7d;--owner-accent:#ff6c7d; }
+body.uaos-music { --ui-accent:#b79bff;--owner-accent:#b79bff; }
+body.uaos-unified .container {width:min(1320px,calc(100% - 88px))!important; max-width:1320px!important}
+body.uaos-unified .topbar {background:rgba(9,10,16,.84)!important; backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.10)!important; box-shadow:0 1px 0 rgba(255,255,255,.025)!important}
+body.uaos-unified .topbar .nav {min-height:86px!important;gap:22px!important}
+body.uaos-unified .topbar .brand-master-logo{max-width:230px!important; height:auto!important; object-fit:contain!important}
+body.uaos-unified .topbar .navlinks a{font-size:13px!important;font-weight:630!important;letter-spacing:.01em!important;opacity:.85;transition:opacity .18s}
+body.uaos-unified .topbar .navlinks a:hover{opacity:1;color:var(--v2-hi)!important}
+body.uaos-unified :is(.music-hero,.commander-hero){
+ isolation:isolate; position:relative!important; overflow:hidden!important;
+ background:radial-gradient(ellipse 43% 67% at 88% 49%,var(--v2-glow),transparent 77%),linear-gradient(155deg,#0e0f17 0%,#08090e 100%)!important;
+ border-bottom:1px solid var(--v2-border)!important;
+}
+body.uaos-unified :is(.music-hero,.commander-hero)::before{
+ content:""; position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background-image:radial-gradient(rgba(255,255,255,.08) .65px,transparent .7px);
+ background-size:25px 25px;mask-image:linear-gradient(100deg,transparent 15%,black 100%);opacity:.34
+}
+body.uaos-unified :is(.music-hero-grid,.commander-hero-grid){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr)!important;align-items:center!important;gap:clamp(32px,5vw,88px)!important;padding-block:clamp(80px,9.8vw,126px)!important;min-height:675px!important}
+body.uaos-unified :is(.music-copy,.commander-copy){position:relative!important;z-index:1!important;min-width:0!important}
+body.uaos-unified :is(.music-copy,.commander-copy) .eyebrow{display:inline-flex!important;align-items:center;gap:10px;color:var(--v2-hi)!important;font-size:12px!important;font-weight:730!important;letter-spacing:.16em!important;text-transform:uppercase;line-height:1.4}
+body.uaos-unified :is(.music-copy,.commander-copy) .eyebrow::before{content:"";display:block;width:23px;height:2px;background:var(--v2-accent);border-radius:3px}
+body.uaos-unified :is(.music-copy,.commander-copy) h1 {max-width:690px!important;font-size:clamp(43px,4.7vw,72px)!important;line-height:1.045!important;letter-spacing:-.047em!important;font-weight:780!important;margin:24px 0 24px!important;text-wrap:balance}
+body.uaos-unified :is(.music-copy,.commander-copy) .lead {font-size:clamp(17px,1.4vw,20px)!important;line-height:1.72!important;color:#b8bccb!important;max-width:610px!important;margin-bottom:24px!important}
+body.uaos-unified :is(.music-tagline,.commander-tagline){border-inline-start:2px solid var(--v2-accent)!important;padding-inline-start:16px!important;color:#d9dbe6!important;font-weight:620!important;background:none!important}
+body.uaos-unified :is(.music-copy,.commander-copy) .actions {display:flex!important;align-items:center!important;gap:12px!important;flex-wrap:wrap!important;margin-block:32px 18px!important}
+body.uaos-unified .btn {display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:49px!important;padding:12px 19px!important;border-radius:13px!important;font-size:14px!important;font-weight:700!important;border:1px solid rgba(204,207,224,.27)!important;background:rgba(255,255,255,.025)!important;color:#f7f7fb!important;box-shadow:none!important;transition:transform .18s,background .18s,border .18s!important}
+body.uaos-unified .btn:hover {transform:translateY(-2px);background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.42)!important}
+body.uaos-unified .btn.primary {color:#08080d!important;background:linear-gradient(130deg,var(--v2-hi),var(--v2-accent))!important;border-color:transparent!important;box-shadow:0 14px 32px var(--v2-glow)!important}
+body.uaos-unified .btn.primary:hover {filter:brightness(1.08)!important}
+body.uaos-unified :is(.music-agent-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"],.commander-hero-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"]){
+ position:relative!important; isolation:isolate; min-width:0!important;width:100%!important;max-width:100%!important;
+ min-height:435px!important;overflow:hidden!important;display:flex!important;align-items:end!important;justify-content:start!important;
+ border-radius:26px!important;background:radial-gradient(ellipse 60% 45% at 52% 45%,var(--v2-glow),transparent 85%),linear-gradient(150deg,#1a1b26,#0d1017 77%)!important;
+ border:1px solid rgba(255,255,255,.17)!important;
+ box-shadow:0 30px 100px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.09)!important;
+}
+body.uaos-unified :is(.music-agent-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"],.commander-hero-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"])::before{content:"";position:absolute;inset:0;z-index:-1;background-position:center;background-size:cover;opacity:.95;pointer-events:none}
+body.uaos-music .music-agent-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"]::before {background-image:url('/assets/uaos-v2-music-concept.svg')}
+body.uaos-unified :is(.music-agent-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"],.commander-hero-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"]) .locale-brand-panel{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;flex-direction:row!important;gap:20px!important;
+ width:100%!important;min-height:84px!important;position:relative!important;margin:0!important;padding:19px 26px!important;
+ background:linear-gradient(0deg,rgba(8,9,14,.95),rgba(8,9,14,.76))!important;
+ border:0!important;border-top:1px solid rgba(255,255,255,.12)!important;border-radius:0!important;box-shadow:none!important;
+}
+body.uaos-unified :is(.music-agent-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"],.commander-hero-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"]) .locale-brand-panel img {max-width:178px!important;width:40%!important;height:auto!important;object-fit:contain!important;opacity:.95!important}
+body.uaos-unified :is(.music-agent-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"],.commander-hero-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"]) .locale-brand-panel strong{font-size:17px!important;letter-spacing:-.02em!important;font-weight:750!important;color:#f5f6fc!important;white-space:normal}
+body.uaos-unified :is(.edition-section,.brand-principles,.section,.flow-rail-section){border-color:var(--v2-border)!important}
+body.uaos-unified :is(.edition-section,.brand-principles,.section,.flow-rail-section) h2 {font-size:clamp(29px,3vw,44px)!important;font-weight:770!important;letter-spacing:-.034em!important;line-height:1.2!important}
+body.uaos-unified :is(.edition-grid,.principles-grid,.governance-cards-grid,.usecases-grid,.proof-grid,.boundary-grid,.fit-grid,.faq-grid) > * {
+ border-color:var(--v2-border)!important;border-radius:20px!important;background:linear-gradient(140deg,rgba(255,255,255,.042),rgba(255,255,255,.012))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)!important
+}
+body.uaos-unified :is(.candidate-proof-status,.sectionlead){color:#aeb4c1!important}
+body.uaos-unified a:focus-visible,body.uaos-unified button:focus-visible,body.uaos-unified summary:focus-visible{outline:3px solid var(--v2-accent)!important;outline-offset:4px!important}
+body.uaos-unified .hero-trust-rail span {border-radius:10px!important;border-color:var(--v2-border)!important}
+body.uaos-music .music-agent-shot:not([data-capture-status]){display:block!important;border:1px solid var(--v2-border)!important;border-radius:22px!important;overflow:hidden!important;width:100%!important;max-width:100%!important;background:#101118!important;min-height:unset!important;padding:0!important}
+body.uaos-music .music-agent-shot:not([data-capture-status])::before{content:none!important;display:none!important}
+body.uaos-music .music-agent-shot:not([data-capture-status]) > img{display:block!important;width:100%!important;height:auto!important;max-height:440px!important;object-fit:contain!important}
+body.uaos-music .music-agent-shot:not([data-capture-status]) figcaption{color:#b6bbc9!important;padding:12px 18px!important;font-size:12px!important;line-height:1.5!important;text-align:start!important;background:#11131a!important}
+body.uaos-unified .footer-brand-logo {max-width:220px!important;height:auto!important}
+html[dir="rtl"] body.uaos-unified :is(.music-copy,.commander-copy) h1{letter-spacing:normal!important;line-height:1.25!important}
+@media(max-width:940px){
+ body.uaos-unified .container {width:min(100% - 44px,1320px)!important}
+ body.uaos-unified :is(.music-hero-grid,.commander-hero-grid){grid-template-columns:minmax(0,1fr)!important;gap:36px!important;padding-block:56px 72px!important;min-height:unset!important}
+ body.uaos-unified :is(.music-agent-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"],.commander-hero-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"]){min-height:380px!important}
+ body.uaos-unified :is(.music-copy,.commander-copy) h1{max-width:780px!important;font-size:clamp(37px,6vw,58px)!important}
+}
+@media(max-width:560px){
+ body.uaos-unified .container{width:calc(100% - 32px)!important}
+ body.uaos-unified .topbar .nav{min-height:72px!important}
+ body.uaos-unified .topbar .brand-master-logo{max-width:165px!important}
+ body.uaos-commander .topbar .brand-product-tag{display:none!important}
+ body.uaos-unified :is(.music-hero-grid,.commander-hero-grid){padding-block:45px 48px!important;gap:24px!important}
+ body.uaos-unified :is(.music-copy,.commander-copy) h1{font-size:clamp(34px,9.3vw,49px)!important;line-height:1.13!important;letter-spacing:-.039em!important;margin:19px 0!important}
+ body.uaos-unified :is(.music-copy,.commander-copy) .lead {font-size:16px!important;line-height:1.67!important}
+ body.uaos-unified :is(.music-copy,.commander-copy) .actions {gap:9px!important;margin-block:24px 12px!important}
+ body.uaos-unified .btn {padding:11px 14px!important;min-height:48px!important;font-size:13px!important}
+ body.uaos-unified :is(.music-agent-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"],.commander-hero-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"]){min-height:265px!important;border-radius:20px!important}
+ body.uaos-unified :is(.music-agent-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"],.commander-hero-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"]) .locale-brand-panel{min-height:67px!important;padding:13px 15px!important;gap:10px!important}
+ body.uaos-unified :is(.music-agent-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"],.commander-hero-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"]) .locale-brand-panel strong{font-size:13px!important}
+ body.uaos-unified :is(.music-agent-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"],.commander-hero-shot[data-capture-status="NATIVE_CAPTURE_REQUIRED"]) .locale-brand-panel img{max-width:145px!important}
+}
+@media(prefers-reduced-motion:reduce){body.uaos-unified *,body.uaos-unified *::before,body.uaos-unified *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* END UAOS WEBSITE V2 REVIEW LAYER */
+
+/* BH — shared language disclosure; identical geometry, existing product accent. */
+body.uaos-unified .topbar nav.lang{position:relative!important;display:flex!important;align-items:center!important;flex:0 0 auto!important;min-width:0!important;margin-inline-start:auto!important;direction:inherit!important}
+body.uaos-unified .topbar nav.lang .lang-picker{position:relative!important;display:block!important;max-width:none!important;margin:0!important;min-width:0!important}
+body.uaos-unified .topbar nav.lang .lang-picker>summary{display:inline-flex!important;align-items:center!important;gap:8px!important;box-sizing:border-box!important;min-height:44px!important;max-width:220px!important;padding:8px 12px!important;font:600 13px/1.5 Arial,sans-serif!important;border-radius:8px!important;list-style:none!important;white-space:nowrap!important;cursor:pointer!important}
+body.uaos-unified .topbar nav.lang .lang-picker>summary::-webkit-details-marker{display:none!important}
+body.uaos-unified .topbar nav.lang .lang-picker>summary::marker{content:""}
+body.uaos-unified .topbar nav.lang .lang-current{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px!important}
+body.uaos-unified .topbar nav.lang .lang-globe{flex:none;font-size:13px!important;line-height:1}
+body.uaos-unified .topbar nav.lang .lang-caret{flex:none;font-size:9px!important;opacity:.7}
+body.uaos-unified .topbar nav.lang .lang-picker[open] .lang-caret{transform:rotate(180deg)}
+body.uaos-unified .topbar nav.lang .lang-picker>.lang-dropdown{position:absolute!important;inset:auto!important;inset-block-start:calc(100% + 8px)!important;inset-inline-end:0!important;z-index:2500!important;width:480px!important;max-width:calc(100vw - 24px)!important;max-height:min(420px,65vh)!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;padding:8px!important;margin:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--ui-accent) var(--ui-panel)!important}
+body.uaos-unified .topbar nav.lang .lang-picker:not([open])>.lang-dropdown{display:none!important}
+body.uaos-unified .topbar nav.lang .lang-dropdown>a.lang-option{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;box-sizing:border-box!important;min-width:0!important;min-height:38px!important;padding:7px 10px!important;font:500 14px/1.4 Arial,sans-serif!important;border:0!important;border-radius:6px!important;text-decoration:none!important}
+body.uaos-unified .topbar nav.lang .lang-name{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.uaos-unified .topbar nav.lang .lang-code-badge{flex:none;font:700 9.5px/1.4 monospace!important;letter-spacing:.06em;opacity:.7;text-transform:uppercase}
+body.uaos-unified .topbar nav.lang .lang-dropdown>a[aria-current="page"]{background:var(--ui-soft)!important;color:var(--ui-accent)!important;font-weight:700!important}
+body.uaos-unified .topbar nav.lang :is(summary,a):focus-visible{outline:2px solid var(--ui-accent)!important;outline-offset:2px!important}
+@media(max-width:640px){
+ body.uaos-unified .topbar>.nav,body.uaos-unified .topbar .nav{position:relative!important}
+ body.uaos-unified .topbar nav.lang,body.uaos-unified .topbar nav.lang .lang-picker{position:static!important}
+ body.uaos-unified .topbar nav.lang .lang-picker>summary{max-width:140px!important;gap:4px!important;padding:6px 8px!important}
+ body.uaos-unified .topbar nav.lang .lang-picker>.lang-dropdown{inset:auto!important;top:calc(100% + 6px)!important;left:8px!important;right:8px!important;width:auto!important;max-width:none!important;grid-template-columns:minmax(0,1fr)!important;max-height:65vh!important}
+}

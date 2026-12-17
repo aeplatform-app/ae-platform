@@ -1,0 +1,19 @@
+# UAOS Netlify->Cloudflare offline QA conversion; static rules before dynamic rules.
+/ar/ar/account/ /ar/account/ 301
+/ar/ar/forgot-password/ /ar/forgot-password/ 301
+/ar/ar/login/ /ar/login/ 301
+/ar/ar/signup/ /ar/signup/ 301
+/ar/de/account/ /ar/account/ 301
+/ar/de/forgot-password/ /ar/forgot-password/ 301
+/ar/de/login/ /ar/login/ 301
+/ar/de/signup/ /ar/signup/ 301
+/bh /bih/ 301
+/de/ar/account/ /de/account/ 301
+/de/ar/forgot-password/ /de/forgot-password/ 301
+/de/ar/login/ /de/login/ 301
+/de/ar/signup/ /de/signup/ 301
+/de/de/account/ /de/account/ 301
+/de/de/forgot-password/ /de/forgot-password/ 301
+/de/de/login/ /de/login/ 301
+/de/de/signup/ /de/signup/ 301
+/bh/* /bih/:splat 301
