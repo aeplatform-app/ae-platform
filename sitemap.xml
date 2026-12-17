@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://aeplatform.online/sitemap-home.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://aeplatform.online/sitemap-contact.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://aeplatform.online/sitemap-desktop.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://aeplatform.online/sitemap-mobile.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://aeplatform.online/sitemap-proof.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://aeplatform.online/sitemap-status.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://aeplatform.online/sitemap-support.xml</loc>
+  </sitemap>
+</sitemapindex>

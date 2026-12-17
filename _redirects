@@ -1,0 +1,3 @@
+# UAOS Netlify->Cloudflare offline QA conversion; static rules before dynamic rules.
+/bh /bih/ 301
+/bh/* /bih/:splat 301
