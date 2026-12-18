@@ -1,0 +1,24 @@
+{
+  "locale": "fa",
+  "dir": "rtl",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "coordination/OWNER_DECISIONS.md",
+    "i18n/website-g2/en.json"
+  ],
+  "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
+  "strings": {
+    "pricing_title": "قیمت‌ها",
+    "price_launch": "قیمت عرضه: 29 €",
+    "price_regular": "قیمت عادی پس از عرضه: 39 €",
+    "buy_button": "خرید UAOS Music",
+    "download_title": "دانلود",
+    "download_windows": "دانلود برای Windows",
+    "coming_soon": "به‌زودی",
+    "privacy_title": "سیاست حریم خصوصی",
+    "terms_title": "شرایط استفاده",
+    "imprint_title": "اطلاعات ناشر",
+    "attributions_title": "منابع و مجوزها",
+    "attributions_intro": "UAOS Music از ضبط‌های صوتی با مجوز آزاد استفاده می‌کند. هر منبع و مجوز آن در ادامه آمده است."
+  }
+}

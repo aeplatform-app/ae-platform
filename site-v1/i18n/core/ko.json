@@ -1,0 +1,23 @@
+{
+  "locale": "ko",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "https://aeplatform.app/en-us/products/uaos-music/",
+    "https://aeplatform.app/en-gb/contact/"
+  ],
+  "strings": {
+    "brand_title": "AE Platform & UAOS Music",
+    "location": "독일 뉘른베르크",
+    "contact_email": "admin@aeplatform.app",
+    "tagline_one_app": "하나의 앱. 세 가지 에디션. 하나의 에이전트.",
+    "tagline_unified_agent": "하나의 통합 음악 에이전트.",
+    "overview": "하나의 지능형 워크스페이스가 MIDI 복구, 편곡, 음성 입력, 분석 및 내보내기를 조율하며, 하나의 음악 에이전트가 모든 크리에이티브 도구를 한곳에서 관리합니다.",
+    "engine_music_agent": "음악 에이전트",
+    "engine_midi_rescue": "MIDI 복구 엔진",
+    "engine_arrange_mode": "편곡 모드",
+    "engine_vocal_input": "보컬 입력 엔진",
+    "engine_analysis_export": "분석 / 내보내기 / 프로젝트 워크플로",
+    "deliverables_summary": "UAOS Music은 검증된 Standard MIDI, 미리보기 오디오, 스템(stems), 멀티트랙 프로젝트 아카이브를 제공하는 통합 Windows 데스크톱 애플리케이션으로 구축되었습니다."
+  }
+}
