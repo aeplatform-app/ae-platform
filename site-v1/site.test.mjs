@@ -34,14 +34,14 @@ test('owner decisions: one product, 29 € launch / 39 € regular; buy and down
     assert.doesNotMatch(fs.readFileSync(path.join(out, L.locale, 'download.html'), 'utf8'), /\.exe|\.msi/);
   }
 });
-test('legal pages carry no invented legal text (pending owner/legal), preview credits list the three selected sample banks only', () => {
+test('legal pages carry no invented legal text (pending owner/legal), preview credits match the shipped app credits (CC BY bendir included)', () => {
   for (const L of loadLocales()) for (const p of ['privacy', 'terms', 'imprint']) {
     const html = fs.readFileSync(path.join(out, L.locale, p + '.html'), 'utf8');
     assert.match(html, /data-legal-pending="true"/); assert.equal((html.match(/<main>([\s\S]*)<\/main>/)[1].match(/<p/g) || []).length, 1);
   }
   const cr = fs.readFileSync(path.join(out, 'en', 'credits.html'), 'utf8');
   for (const k of ['CC BY 4.0', 'Freesound 211133', 'BISA', 'FreePats']) assert.ok(cr.includes(k), k);
-  assert.doesNotMatch(cr, /<td>Bendir|<td>Hi-hat|<td>Violin spiccato|<td>Electric bass|<td>Upright bass/);
+  for (const k of ['<td>Bendir', 'Freesound 218920', '<td>Hi-hat', '<td>Upright bass']) assert.ok(cr.includes(k), k);
 });
 test('pre-launch: every page is noindex; live netlify.toml still publishes public/ (not switched)', () => {
   assert.match(fs.readFileSync(path.join(out, 'en', 'index.html'), 'utf8'), /noindex/);
