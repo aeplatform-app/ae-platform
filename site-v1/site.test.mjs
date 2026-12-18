@@ -4,8 +4,8 @@ import { build, loadLocales, PAGES } from './build.mjs';
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'site-v1-'));
 const res = build(out);
 
-test('20 locales x 7 pages + language index are generated', () => {
-  assert.equal(res.locales, 20); assert.equal(res.pages, 141);
+test('20 locales x 8 pages + language index are generated', () => {
+  assert.equal(res.locales, 20); assert.equal(res.pages, 161);
   for (const L of loadLocales()) for (const p of PAGES) assert.ok(fs.existsSync(path.join(out, L.locale, p + '.html')), `${L.locale}/${p}`);
 });
 test('every internal link and stylesheet resolves; no scripts, no forms (static, CSP-safe)', () => {
@@ -34,11 +34,16 @@ test('owner decisions: one product, 29 € launch / 39 € regular; buy and down
     assert.doesNotMatch(fs.readFileSync(path.join(out, L.locale, 'download.html'), 'utf8'), /\.exe|\.msi/);
   }
 });
-test('legal pages carry no invented legal text (pending owner/legal), preview credits list the three selected sample banks only', () => {
-  for (const L of loadLocales()) for (const p of ['privacy', 'terms', 'imprint']) {
+test('legal pages: German drafts from legal/de, open owner fields flagged as draft, Paddle named as merchant of record', () => {
+  for (const L of loadLocales()) for (const p of ['privacy', 'terms', 'imprint', 'refund']) {
     const html = fs.readFileSync(path.join(out, L.locale, p + '.html'), 'utf8');
-    assert.match(html, /data-legal-pending="true"/); assert.equal((html.match(/<main>([\s\S]*)<\/main>/)[1].match(/<p/g) || []).length, 1);
+    const src = fs.readFileSync(path.join(import.meta.dirname, 'legal', 'de', p + '.html'), 'utf8');
+    assert.equal(/data-legal-draft="true"/.test(html), /\[OWNER/.test(src), `${L.locale}/${p} draft flag`);
+    if (L.locale !== 'de') assert.match(html, /Rechtsverbindlich ist die deutsche Fassung/);
   }
+  const t = fs.readFileSync(path.join(out, 'de', 'terms.html'), 'utf8');
+  assert.match(t, /Paddle\.com Market Limited/); assert.match(t, /Merchant of Record/);
+  assert.match(fs.readFileSync(path.join(out, 'de', 'imprint.html'), 'utf8'), /90431 Nürnberg/);
   const cr = fs.readFileSync(path.join(out, 'en', 'credits.html'), 'utf8');
   for (const k of ['CC BY 4.0', 'Freesound 211133', 'BISA', 'FreePats']) assert.ok(cr.includes(k), k);
   assert.doesNotMatch(cr, /<td>Bendir|<td>Hi-hat|<td>Violin spiccato|<td>Electric bass|<td>Upright bass/);

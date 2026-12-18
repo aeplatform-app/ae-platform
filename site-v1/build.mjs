@@ -7,8 +7,12 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, 'out');
-export const PAGES = ['index', 'pricing', 'download', 'credits', 'privacy', 'terms', 'imprint'];
-const LEGAL = new Set(['privacy', 'terms', 'imprint']);
+export const PAGES = ['index', 'pricing', 'download', 'credits', 'privacy', 'terms', 'imprint', 'refund'];
+const LEGAL = new Set(['privacy', 'terms', 'imprint', 'refund']);
+const LEGAL_DE_TITLE = { privacy: 'Datenschutzerklärung', terms: 'Nutzungsbedingungen', imprint: 'Impressum', refund: 'Widerruf und Erstattung' };
+// German legal text is authoritative for all locales; drafts are marked [OWNER: ...] and must be completed before publishing.
+export function legalHtml(page) { const f = path.join(ROOT, 'legal', 'de', page + '.html'); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null; }
+const legalTitle = (s, page) => s[page + '_title'] || LEGAL_DE_TITLE[page];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -38,7 +42,7 @@ function nav(L, page) {
 }
 function footer(L, locales, page) {
   const s = L.s;
-  const legal = [['privacy', s.privacy_title], ['terms', s.terms_title], ['imprint', s.imprint_title]]
+  const legal = [['privacy', legalTitle(s, 'privacy')], ['terms', legalTitle(s, 'terms')], ['refund', legalTitle(s, 'refund')], ['imprint', legalTitle(s, 'imprint')]]
     .map(([p, t]) => `<a href="${p}.html">${esc(t)}</a>`).join(' · ');
   const langs = locales.map((x) => `<a href="../${x.locale}/${page}.html" hreflang="${x.locale}" lang="${x.locale}">${x.locale}</a>`).join(' ');
   return `<footer><p>${legal}</p><p>${esc(s.location)} · <a href="mailto:${esc(s.contact_email)}">${esc(s.contact_email)}</a></p><p class="langs">${langs}</p></footer>`;
@@ -56,8 +60,10 @@ function body(L, page, credits) {
   if (page === 'credits') return `<h1>${esc(s.attributions_title)}</h1><p class="muted" data-preview-status="true">${esc(s.coming_soon)}</p>
 <div class="table" dir="ltr" lang="en"><table><thead><tr><th scope="col">Instrument</th><th scope="col">Source</th><th scope="col">Author</th><th scope="col">Licence</th></tr></thead><tbody>
 ${credits.map((r) => `<tr>${r.map((c) => `<td>${linkify(c)}</td>`).join('')}</tr>`).join('\n')}</tbody></table></div>`;
-  // Legal pages: owner/legal text not provided yet — never invent legal text.
-  return `<h1>${esc(s[page + '_title'])}</h1><p class="muted" data-legal-pending="true">${esc(s.coming_soon)}</p>`;
+  const html = legalHtml(page);
+  if (!html) return `<h1>${esc(legalTitle(s, page))}</h1><p class="muted" data-legal-pending="true">${esc(s.coming_soon)}</p>`;
+  const draft = /\[OWNER/.test(html);
+  return `<h1>${esc(legalTitle(s, page))}</h1>${L.locale === 'de' ? '' : '<p class="muted">Rechtsverbindlich ist die deutsche Fassung.</p>'}<div lang="de" dir="ltr"${draft ? ' data-legal-draft="true"' : ''}>${html}</div>`;
 }
 
 const CSS = `:root{--bg:#0b0b10;--fg:#f4f4f6;--muted:#a3a3b2;--accent:#3b82f6;--card:#15151d}
@@ -69,7 +75,7 @@ h1{font-size:clamp(28px,6vw,48px);margin:.4em 0}.lead{font-size:1.25em}.muted{co
 footer{color:var(--muted);font-size:14px;border-top:1px solid #2a2a36;margin-top:48px}.langs a{margin-inline-end:6px}`;
 
 export function renderPage(L, page, locales, credits) {
-  const s = L.s; const title = page === 'index' ? 'UAOS Music' : `${s[page === 'credits' ? 'attributions_title' : page + '_title']} — UAOS Music`;
+  const s = L.s; const title = page === 'index' ? 'UAOS Music' : `${page === 'credits' ? s.attributions_title : (LEGAL.has(page) ? legalTitle(s, page) : s[page + '_title'])} — UAOS Music`;
   const alt = locales.map((x) => `<link rel="alternate" hreflang="${x.locale}" href="../${x.locale}/${page}.html">`).join('');
   return `<!doctype html><html lang="${L.locale}" dir="${L.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>${esc(title)}</title>${alt}<link rel="stylesheet" href="../site.css"></head>
