@@ -34,15 +34,49 @@ test('owner decisions: one product, 29 € launch / 39 € regular; buy and down
     assert.doesNotMatch(fs.readFileSync(path.join(out, L.locale, 'download.html'), 'utf8'), /\.exe|\.msi/);
   }
 });
-test('legal pages carry no invented legal text (pending owner/legal), credits list every licensed source', () => {
+test('legal pages carry no invented legal text (pending owner/legal), preview credits list the three selected sample banks only', () => {
   for (const L of loadLocales()) for (const p of ['privacy', 'terms', 'imprint']) {
     const html = fs.readFileSync(path.join(out, L.locale, p + '.html'), 'utf8');
     assert.match(html, /data-legal-pending="true"/); assert.equal((html.match(/<main>([\s\S]*)<\/main>/)[1].match(/<p/g) || []).length, 1);
   }
   const cr = fs.readFileSync(path.join(out, 'en', 'credits.html'), 'utf8');
-  for (const k of ['CC BY 4.0', 'Freesound 211133', 'BISA', 'VCSL', 'FreePats', 'Rubner']) assert.ok(cr.includes(k), k);
+  for (const k of ['CC BY 4.0', 'Freesound 211133', 'BISA', 'FreePats']) assert.ok(cr.includes(k), k);
+  assert.doesNotMatch(cr, /<td>Bendir|<td>Hi-hat|<td>Violin spiccato|<td>Electric bass|<td>Upright bass/);
 });
 test('pre-launch: every page is noindex; live netlify.toml still publishes public/ (not switched)', () => {
   assert.match(fs.readFileSync(path.join(out, 'en', 'index.html'), 'utf8'), /noindex/);
   assert.match(fs.readFileSync(new URL('../netlify.toml', import.meta.url), 'utf8'), /publish = "public"/);
+});
+
+test('private preview shows status on all localized home and credit pages and keeps the selected page across locale switches', () => {
+  for (const L of loadLocales()) {
+    const home=fs.readFileSync(path.join(out,L.locale,'index.html'),'utf8');
+    assert.match(home,/data-preview-status="true"/);
+    const credits=fs.readFileSync(path.join(out,L.locale,'credits.html'),'utf8');
+    assert.match(credits,/data-preview-status="true"/);
+    for(const p of PAGES) {
+      const html=fs.readFileSync(path.join(out,L.locale,p+'.html'),'utf8');
+      for(const other of loadLocales()) assert.ok(html.includes(`href="../${other.locale}/${p}.html" hreflang="${other.locale}" lang="${other.locale}"`));
+    }
+  }
+});
+test('preview configuration permits linked CSS and omits the catch-all rewrite without changing live root', () => {
+  const preview=fs.readFileSync(new URL('./netlify.preview.toml',import.meta.url),'utf8');
+  assert.match(preview,/publish = "site-v1\/out"/);
+  assert.match(preview,/style-src 'self'/);
+  assert.match(preview,/script-src 'none'/);
+  assert.match(preview,/X-Robots-Tag = "noindex, nofollow"/);
+  assert.doesNotMatch(preview,/\[\[redirects\]\]/);
+  assert.match(fs.readFileSync(path.join(out,'robots.txt'),'utf8'), /Disallow: \//);
+  assert.match(fs.readFileSync(new URL('../netlify.toml',import.meta.url),'utf8'),/publish = "public"/);
+});
+test('normal CTA and navigation text meet the intended contrast threshold on the static palette', () => {
+  const lum=(hex)=>{const a=hex.match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4);return a[0]*0.2126+a[1]*0.7152+a[2]*0.0722};
+  const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+  const css=fs.readFileSync(path.join(out,'site.css'),'utf8');
+  assert.match(css,/background:#1d4ed8;color:#fff/);
+  assert.match(css,/nav a\[aria-current\]\{color:#93c5fd\}/);
+  assert.ok(ratio('ffffff','1d4ed8')>=4.5);
+  assert.ok(ratio('93c5fd','0b0b10')>=4.5);
+  assert.match(css,/focus-visible/);
 });
