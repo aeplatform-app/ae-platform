@@ -1,0 +1,92 @@
+// UAOS Music product site v1 (aeplatform.app) — static, no scripts, 20 locales.
+// Build: node site-v1/build.mjs  → site-v1/out/. NOT wired into netlify.toml: the live site keeps publishing public/
+// until the owner approves the switch (publishing is an owner decision).
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const OUT = path.join(ROOT, 'out');
+export const PAGES = ['index', 'pricing', 'download', 'credits', 'privacy', 'terms', 'imprint'];
+const LEGAL = new Set(['privacy', 'terms', 'imprint']);
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+
+export function loadLocales() {
+  const core = path.join(ROOT, 'i18n', 'core'), pages = path.join(ROOT, 'i18n', 'pages');
+  return fs.readdirSync(core).filter((f) => f.endsWith('.json')).sort().map((f) => {
+    const c = readJson(path.join(core, f)), p = readJson(path.join(pages, f));
+    if (c.locale !== p.locale) throw new Error(`LOCALE_MISMATCH:${f}`);
+    return { locale: c.locale, dir: c.dir === 'rtl' ? 'rtl' : 'ltr', s: { ...c.strings, ...p.strings } };
+  });
+}
+
+// Credits table parsed from ATTRIBUTIONS.md (the same file shipped in the app), links kept as plain URLs.
+export function loadCredits() {
+  const md = fs.readFileSync(path.join(ROOT, 'ATTRIBUTIONS.md'), 'utf8');
+  return md.split('\n').filter((l) => /^\|/.test(l) && !/^\|\s*-/.test(l) && !/Instrument \| Source/.test(l))
+    .map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
+}
+
+const linkify = (t) => esc(t).replace(/https?:\/\/[^\s,)]+/g, (u) => `<a href="${u}" rel="noopener">${u}</a>`);
+
+function nav(L, page) {
+  const s = L.s;
+  const items = [['index', s.brand_title], ['pricing', s.pricing_title], ['download', s.download_title], ['credits', s.attributions_title]];
+  return items.map(([p, t]) => `<a href="${p}.html"${p === page ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('');
+}
+function footer(L, locales) {
+  const s = L.s;
+  const legal = [['privacy', s.privacy_title], ['terms', s.terms_title], ['imprint', s.imprint_title]]
+    .map(([p, t]) => `<a href="${p}.html">${esc(t)}</a>`).join(' · ');
+  const langs = locales.map((x) => `<a href="../${x.locale}/index.html" hreflang="${x.locale}" lang="${x.locale}">${x.locale}</a>`).join(' ');
+  return `<footer><p>${legal}</p><p>${esc(s.location)} · <a href="mailto:${esc(s.contact_email)}">${esc(s.contact_email)}</a></p><p class="langs">${langs}</p></footer>`;
+}
+
+function body(L, page, credits) {
+  const s = L.s;
+  if (page === 'index') return `<section class="hero"><h1>UAOS Music</h1><p class="lead">${esc(s.tagline_unified_agent)}</p><p>${esc(s.overview)}</p>
+<p class="cta"><a class="btn" href="pricing.html">${esc(s.price_launch)}</a></p></section>
+<section><ul class="engines">${['engine_music_agent', 'engine_midi_rescue', 'engine_arrange_mode', 'engine_vocal_input', 'engine_analysis_export'].map((k) => `<li>${esc(s[k])}</li>`).join('')}</ul>
+<p>${esc(s.deliverables_summary)}</p></section>`;
+  if (page === 'pricing') return `<h1>${esc(s.pricing_title)}</h1><div class="card"><p class="price">29 €</p><p>${esc(s.price_launch)}</p><p class="muted">${esc(s.price_regular)}</p>
+<p><span class="btn disabled" aria-disabled="true">${esc(s.buy_button)}</span></p><p class="muted">${esc(s.coming_soon)}</p></div>`;
+  if (page === 'download') return `<h1>${esc(s.download_title)}</h1><div class="card"><p><span class="btn disabled" aria-disabled="true">${esc(s.download_windows)}</span></p><p class="muted">${esc(s.coming_soon)}</p></div>`;
+  if (page === 'credits') return `<h1>${esc(s.attributions_title)}</h1><p>${esc(s.attributions_intro)}</p>
+<div class="table" dir="ltr"><table><thead><tr><th>Instrument</th><th>Source</th><th>Author</th><th>Licence</th></tr></thead><tbody>
+${credits.map((r) => `<tr>${r.map((c) => `<td>${linkify(c)}</td>`).join('')}</tr>`).join('\n')}</tbody></table></div>`;
+  // Legal pages: owner/legal text not provided yet — never invent legal text.
+  return `<h1>${esc(s[page + '_title'])}</h1><p class="muted" data-legal-pending="true">${esc(s.coming_soon)}</p>`;
+}
+
+const CSS = `:root{--bg:#0b0b10;--fg:#f4f4f6;--muted:#a3a3b2;--accent:#3b82f6;--card:#15151d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Segoe UI","Noto Sans","Noto Sans Arabic",Arial,sans-serif}
+header,main,footer{max-width:960px;margin:0 auto;padding:16px}header nav{display:flex;flex-wrap:wrap;gap:16px}a{color:var(--fg)}nav a[aria-current]{color:var(--accent)}
+h1{font-size:clamp(28px,6vw,48px);margin:.4em 0}.lead{font-size:1.25em}.muted{color:var(--muted)}.card{background:var(--card);border-radius:12px;padding:24px;max-width:480px}
+.price{font-size:48px;font-weight:700;margin:0}.btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none}
+.btn.disabled{opacity:.5;cursor:not-allowed}.engines{padding-inline-start:20px}.table{overflow-x:auto}table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #2a2a36;padding:6px;text-align:start;vertical-align:top}
+footer{color:var(--muted);font-size:14px;border-top:1px solid #2a2a36;margin-top:48px}.langs a{margin-inline-end:6px}`;
+
+export function renderPage(L, page, locales, credits) {
+  const s = L.s; const title = page === 'index' ? 'UAOS Music' : `${s[page === 'credits' ? 'attributions_title' : page + '_title']} — UAOS Music`;
+  const alt = locales.map((x) => `<link rel="alternate" hreflang="${x.locale}" href="../${x.locale}/${page}.html">`).join('');
+  return `<!doctype html><html lang="${L.locale}" dir="${L.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>${esc(title)}</title>${alt}<link rel="stylesheet" href="../site.css"></head>
+<body><header><nav>${nav(L, page)}</nav></header><main>${body(L, page, credits)}</main>${footer(L, locales)}</body></html>\n`;
+}
+
+export function build(out = OUT) {
+  const locales = loadLocales(), credits = loadCredits();
+  fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
+  fs.writeFileSync(path.join(out, 'site.css'), CSS);
+  for (const L of locales) {
+    fs.mkdirSync(path.join(out, L.locale), { recursive: true });
+    for (const p of PAGES) fs.writeFileSync(path.join(out, L.locale, p + '.html'), renderPage(L, p, locales, credits));
+  }
+  const list = locales.map((x) => `<li><a href="${x.locale}/index.html" lang="${x.locale}" hreflang="${x.locale}">${esc(x.s.brand_title)} (${x.locale})</a></li>`).join('');
+  fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>UAOS Music</title><link rel="stylesheet" href="site.css"></head><body><main><h1>UAOS Music</h1><ul>${list}</ul></main></body></html>\n`);
+  return { locales: locales.length, pages: locales.length * PAGES.length + 1 };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) console.log(JSON.stringify(build()));

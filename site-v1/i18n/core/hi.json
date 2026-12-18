@@ -1,0 +1,23 @@
+{
+  "locale": "hi",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "https://aeplatform.app/en-us/products/uaos-music/",
+    "https://aeplatform.app/en-gb/contact/"
+  ],
+  "strings": {
+    "brand_title": "AE Platform & UAOS Music",
+    "location": "नूर्नबर्ग, जर्मनी",
+    "contact_email": "admin@aeplatform.app",
+    "tagline_one_app": "एक ऐप। तीन संस्करण। एक एजेंट।",
+    "tagline_unified_agent": "एक एकीकृत म्यूज़िक एजेंट।",
+    "overview": "एक बुद्धिमान कार्यक्षेत्र MIDI सुधार, अरेंजमेंट, वॉइस इनपुट, विश्लेषण और एक्सपोर्ट का समन्वय करता है — जहाँ एक म्यूज़िक एजेंट सभी रचनात्मक टूल्स को एक स्थान पर संचालित करता है।",
+    "engine_music_agent": "म्यूज़िक एजेंट",
+    "engine_midi_rescue": "MIDI रेस्क्यू इंजन",
+    "engine_arrange_mode": "अरेंज मोड",
+    "engine_vocal_input": "वॉइस इनपुट इंजन",
+    "engine_analysis_export": "विश्लेषण / एक्सपोर्ट / प्रोजेक्ट वर्कफ़्लो",
+    "deliverables_summary": "UAOS Music एक एकीकृत Windows डेस्कटॉप एप्लिकेशन के रूप में निर्मित है, जो सत्यापित Standard MIDI, प्रिव्यू ऑडियो, स्टेम्स और मल्टी-ट्रैक प्रोजेक्ट आर्काइव प्रदान करता है।"
+  }
+}

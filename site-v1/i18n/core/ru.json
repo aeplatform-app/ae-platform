@@ -1,0 +1,23 @@
+{
+  "locale": "ru",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "https://aeplatform.app/en-us/products/uaos-music/",
+    "https://aeplatform.app/en-gb/contact/"
+  ],
+  "strings": {
+    "brand_title": "AE Platform & UAOS Music",
+    "location": "Нюрнберг, Германия",
+    "contact_email": "admin@aeplatform.app",
+    "tagline_one_app": "Одно приложение. Три редакции. Один агент.",
+    "tagline_unified_agent": "Единый музыкальный агент.",
+    "overview": "Единое интеллектуальное рабочее пространство координирует восстановление MIDI, аранжировку, голосовой ввод, анализ и экспорт — с одним музыкальным агентом, объединяющим все творческие инструменты в одном месте.",
+    "engine_music_agent": "Музыкальный агент",
+    "engine_midi_rescue": "Движок спасения MIDI",
+    "engine_arrange_mode": "Режим аранжировки",
+    "engine_vocal_input": "Движок голосового ввода",
+    "engine_analysis_export": "Рабочий процесс анализа, экспорта и проектов",
+    "deliverables_summary": "UAOS Music создан как интегрированное настольное приложение для Windows, формирующее проверенные файлы Standard MIDI, предпрослушивание звука, стемы и архивы многодорожечных проектов."
+  }
+}
