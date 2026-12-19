@@ -9,7 +9,31 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, 'out');
 export const SITE_URL = 'https://aeplatform.app';
+export const TRIAL_RELEASE_TAG = 'v1.0.8-trial';
+export const TRIAL_RELEASE_URL = `https://github.com/aeplatform-app/uaos-music-downloads/releases/tag/${TRIAL_RELEASE_TAG}`;
 export const PAGES = ['index', 'pricing', 'download', 'credits', 'privacy', 'terms', 'imprint', 'refund'];
+
+export function isValidPaddleCheckoutUrl(url) {
+  if (typeof url !== 'string' || !url.trim()) return false;
+  try {
+    const parsed = new URL(url.trim());
+    if (parsed.protocol !== 'https:') return false;
+    const host = parsed.hostname.toLowerCase();
+    const isPaddleHost = host === 'paddle.com' || host.endsWith('.paddle.com');
+    return isPaddleHost && parsed.pathname.length > 1;
+  } catch {
+    return false;
+  }
+}
+
+export function resolveBuyConfig(options = {}) {
+  const rawLive = options.paddleLive !== undefined ? options.paddleLive : process.env.PADDLE_LIVE;
+  const paddleLive = rawLive === true || rawLive === 'true';
+  const rawUrl = options.paddleCheckoutUrl !== undefined ? options.paddleCheckoutUrl : (process.env.PADDLE_CHECKOUT_URL || '');
+  const trimmed = typeof rawUrl === 'string' ? rawUrl.trim() : '';
+  const active = paddleLive && isValidPaddleCheckoutUrl(trimmed);
+  return { paddleLive, paddleCheckoutUrl: active ? trimmed : '', active };
+}
 export const LEGAL_PAGES = ['privacy', 'terms', 'imprint', 'refund'];
 const LEGAL = new Set(LEGAL_PAGES);
 const LEGAL_DE_TITLE = { privacy: 'Datenschutzerklärung', terms: 'Nutzungsbedingungen', imprint: 'Impressum', refund: 'Widerruf und Erstattung' };
@@ -102,15 +126,22 @@ function footer(L, locales, page) {
   return `<footer><p>${legal}</p><p>${esc(s.location)} · <a href="mailto:${esc(s.contact_email)}">${esc(s.contact_email)}</a></p>${mtNote}<p class="langs">${langs}</p></footer>`;
 }
 
-function body(L, page, credits) {
+function body(L, page, credits, config) {
   const s = L.s;
   if (page === 'index') return `<section class="hero"><p class="muted" data-preview-status="true">${esc(s.coming_soon)}</p><h1>UAOS Music</h1><p class="lead">${esc(s.tagline_unified_agent)}</p><p>${esc(s.overview)}</p>
 <p class="cta"><a class="btn" href="pricing.html">${esc(s.price_launch)}</a></p></section>
 <section><ul class="engines">${['engine_music_agent', 'engine_midi_rescue', 'engine_arrange_mode', 'engine_vocal_input', 'engine_analysis_export'].map((k) => `<li>${esc(s[k])}</li>`).join('')}</ul>
 <p>${esc(s.deliverables_summary)}</p></section>`;
-  if (page === 'pricing') return `<h1>${esc(s.pricing_title)}</h1><div class="card"><p class="price">29 €</p><p>${esc(s.price_launch)}</p><p class="muted">${esc(s.price_regular)}</p>
-<p><span class="btn disabled" aria-disabled="true">${esc(s.buy_button)}</span></p><p class="muted">${esc(s.coming_soon)}</p></div>`;
-  if (page === 'download') return `<h1>${esc(s.download_title)}</h1><div class="card"><p><span class="btn disabled" aria-disabled="true">${esc(s.download_windows)}</span></p><p class="muted">${esc(s.coming_soon)}</p></div>`;
+  if (page === 'pricing') {
+    const buyBlock = config.buy.active
+      ? `<p><a class="btn" href="${esc(config.buy.paddleCheckoutUrl)}" rel="noopener noreferrer" data-paddle-buy="true">${esc(s.buy_button)}</a></p>`
+      : `<p class="muted" data-buy-status="coming-soon">${esc(s.coming_soon)}</p>`;
+    return `<h1>${esc(s.pricing_title)}</h1><div class="card"><p class="price">29 €</p><p>${esc(s.price_launch)}</p><p class="muted">${esc(s.price_regular)}</p>
+${buyBlock}</div>`;
+  }
+  if (page === 'download') {
+    return `<h1>${esc(s.download_title)}</h1><div class="card"><p><a class="btn" href="${esc(config.trialReleaseUrl)}" rel="noopener noreferrer" data-trial-release="true">${esc(s.download_windows)}</a></p><p class="muted" data-release-tag="${esc(TRIAL_RELEASE_TAG)}"><a href="${esc(config.trialReleaseUrl)}" rel="noopener noreferrer">aeplatform-app/uaos-music-downloads · ${esc(TRIAL_RELEASE_TAG)}</a></p></div>`;
+  }
   if (page === 'credits') return `<h1>${esc(s.attributions_title)}</h1><p class="muted" data-preview-status="true">${esc(s.coming_soon)}</p><p>${esc(s.attributions_intro)}</p>
 <div class="table" dir="ltr" lang="en"><table><thead><tr><th scope="col">Instrument</th><th scope="col">Source</th><th scope="col">Author</th><th scope="col">Licence</th></tr></thead><tbody>
 ${credits.map((r) => `<tr>${r.map((c) => `<td>${linkify(c)}</td>`).join('')}</tr>`).join('\n')}</tbody></table></div>`;
@@ -144,6 +175,10 @@ export function renderSitemap(locales) {
 
 export function renderPage(L, page, locales, credits, options = {}) {
   const production = Boolean(options.production);
+  const config = {
+    buy: resolveBuyConfig(options),
+    trialReleaseUrl: options.trialReleaseUrl || TRIAL_RELEASE_URL
+  };
   const s = L.s;
   const title = page === 'index' ? 'UAOS Music' : `${page === 'credits' ? s.attributions_title : (LEGAL.has(page) ? legalTitle(s, page) : s[page + '_title'])} — UAOS Music`;
   const alt = locales.map((x) => `<link rel="alternate" hreflang="${x.locale}" href="../${x.locale}/${page}.html">`).join('')
@@ -151,11 +186,13 @@ export function renderPage(L, page, locales, credits, options = {}) {
   const robotsMeta = production ? '' : '<meta name="robots" content="noindex,nofollow">';
   return `<!doctype html><html lang="${L.locale}" dir="${L.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 ${robotsMeta}<title>${esc(title)}</title>${alt}<link rel="stylesheet" href="../site.css"></head>
-<body><header><nav>${nav(L, page)}</nav>${langMenu(L, locales, page)}</header><main>${body(L, page, credits)}</main>${footer(L, locales, page)}</body></html>\n`;
+<body><header><nav>${nav(L, page)}</nav>${langMenu(L, locales, page)}</header><main>${body(L, page, credits, config)}</main>${footer(L, locales, page)}</body></html>\n`;
 }
 
 export function build(out = OUT, options = {}) {
   const production = Boolean(options.production);
+  const buy = resolveBuyConfig(options);
+  const trialReleaseUrl = options.trialReleaseUrl || TRIAL_RELEASE_URL;
   const locales = loadLocales(), credits = loadCredits();
   fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'site.css'), CSS);
@@ -172,12 +209,12 @@ export function build(out = OUT, options = {}) {
   }
   for (const L of locales) {
     fs.mkdirSync(path.join(out, L.locale), { recursive: true });
-    for (const p of PAGES) fs.writeFileSync(path.join(out, L.locale, p + '.html'), renderPage(L, p, locales, credits, { production }));
+    for (const p of PAGES) fs.writeFileSync(path.join(out, L.locale, p + '.html'), renderPage(L, p, locales, credits, { ...options, production, trialReleaseUrl }));
   }
   const list = locales.map((x) => `<li><a href="${x.locale}/index.html" lang="${x.locale}" hreflang="${x.locale}">${esc(x.nativeName)} (${x.locale}) — ${esc(x.s.brand_title)}</a></li>`).join('');
   const robotsMeta = production ? '' : '<meta name="robots" content="noindex,nofollow">';
   fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${robotsMeta}<title>UAOS Music</title><link rel="stylesheet" href="site.css"></head><body><main><h1>UAOS Music</h1><ul>${list}</ul></main></body></html>\n`);
-  return { locales: locales.length, pages: locales.length * PAGES.length + 1, production, sitemap: production };
+  return { locales: locales.length, pages: locales.length * PAGES.length + 1, production, sitemap: production, buyActive: buy.active, trialReleaseUrl };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
