@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { build, checkLegalGate, loadLocales, loadRegistry, LEGAL_PAGES, PAGES } from './build.mjs';
+import { build, checkLegalGate, loadLocales, loadRegistry, LEGAL_PAGES, PAGES, SITE_URL } from './build.mjs';
 
 const outPreview = fs.mkdtempSync(path.join(os.tmpdir(), 'site-v1-preview-'));
 const outProd = fs.mkdtempSync(path.join(os.tmpdir(), 'site-v1-prod-'));
@@ -95,7 +95,11 @@ test('40 locales x 8 pages + language index are generated in preview and product
   }
 });
 
-test('every internal link and stylesheet resolves; no scripts, no forms (static, CSP-safe)', () => {
+test('automated link checker across all 321 pages: internal links, hreflang alternates, and legal links per locale', () => {
+  const locales = loadLocales();
+  const localeCodes = locales.map((x) => x.locale);
+  const expectedHeadHreflangs = [...localeCodes, 'x-default'].sort();
+
   for (const out of [outPreview, outProd]) {
     const files = [];
     (function walk(d) {
@@ -104,12 +108,64 @@ test('every internal link and stylesheet resolves; no scripts, no forms (static,
         fs.statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') && files.push(p);
       }
     })(out);
+    assert.equal(files.length, 321, 'must inspect all 321 generated HTML pages');
+
+    // 1. Every internal href and stylesheet resolves within out; no scripts/forms/iframes.
     for (const f of files) {
       const html = fs.readFileSync(f, 'utf8');
       assert.doesNotMatch(html, /<script|<form|<iframe/i, f);
       for (const [, href] of html.matchAll(/(?:href)="([^"]+)"/g)) {
         if (/^(https?:|mailto:)/.test(href)) continue;
-        assert.ok(fs.existsSync(path.resolve(path.dirname(f), href)), `${path.relative(out, f)} → ${href}`);
+        const resolved = path.resolve(path.dirname(f), href);
+        assert.ok(resolved.startsWith(path.resolve(out)), `${path.relative(out, f)} escapes out → ${href}`);
+        assert.ok(fs.existsSync(resolved), `${path.relative(out, f)} → ${href}`);
+      }
+    }
+
+    // 2. Root language index links to all 40 locales with matching hreflang/lang.
+    const rootHtml = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+    for (const code of localeCodes) {
+      assert.ok(
+        rootHtml.includes(`href="${code}/index.html" lang="${code}" hreflang="${code}"`),
+        `root index missing locale link for ${code}`
+      );
+      assert.ok(fs.existsSync(path.join(out, code, 'index.html')), `missing ${code}/index.html`);
+    }
+
+    // 3. All 320 localized pages: nav links, all 4 legal links, and complete reciprocal hreflang set.
+    for (const L of locales) {
+      for (const p of PAGES) {
+        const filePath = path.join(out, L.locale, `${p}.html`);
+        const html = fs.readFileSync(filePath, 'utf8');
+
+        // Nav links
+        for (const navPage of ['index', 'pricing', 'download', 'credits']) {
+          assert.ok(html.includes(`href="${navPage}.html"`), `${L.locale}/${p}.html missing nav link ${navPage}.html`);
+        }
+
+        // Legal links per locale inside footer
+        const footerMatch = html.match(/<footer>([\s\S]*?)<\/footer>/);
+        assert.ok(footerMatch, `${L.locale}/${p}.html missing footer`);
+        for (const lp of LEGAL_PAGES) {
+          assert.ok(
+            footerMatch[1].includes(`href="${lp}.html"`),
+            `${L.locale}/${p}.html footer missing legal link ${lp}.html`
+          );
+          assert.ok(
+            fs.existsSync(path.join(out, L.locale, `${lp}.html`)),
+            `${L.locale} missing legal target ${lp}.html`
+          );
+        }
+
+        // <link rel="alternate" hreflang="..."> in <head>
+        const headLinks = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)];
+        const foundHreflangs = headLinks.map((m) => m[1]).sort();
+        assert.deepEqual(foundHreflangs, expectedHeadHreflangs, `${L.locale}/${p}.html incomplete hreflang alternates`);
+        for (const [, langCode, href] of headLinks) {
+          const expectedHref = langCode === 'x-default' ? `../en/${p}.html` : `../${langCode}/${p}.html`;
+          assert.equal(href, expectedHref, `${L.locale}/${p}.html hreflang=${langCode} target mismatch`);
+          assert.ok(fs.existsSync(path.resolve(path.dirname(filePath), href)), `${L.locale}/${p}.html broken hreflang ${href}`);
+        }
       }
     }
   }
@@ -185,14 +241,53 @@ test('legal pages: German drafts from legal/de, open owner fields flagged as dra
   assert.doesNotMatch(cr, /<td>Bendir|<td>Hi-hat|<td>Violin spiccato|<td>Electric bass|<td>Upright bass/);
 });
 
-test('noindex is present in preview build and removed only in production build', () => {
-  assert.match(fs.readFileSync(path.join(outPreview, 'en', 'index.html'), 'utf8'), /noindex/);
+test('sitemap.xml and robots.txt are production-only; preview remains strictly noindex', () => {
+  const locales = loadLocales();
+  // Preview build: noindex on all 321 pages, Disallow: /, no sitemap.xml
+  const previewRobots = fs.readFileSync(path.join(outPreview, 'robots.txt'), 'utf8');
+  assert.match(previewRobots, /Disallow: \//);
+  assert.doesNotMatch(previewRobots, /Sitemap:/i);
+  assert.equal(fs.existsSync(path.join(outPreview, 'sitemap.xml')), false, 'preview build must not emit sitemap.xml');
   assert.match(fs.readFileSync(path.join(outPreview, 'index.html'), 'utf8'), /noindex/);
-  assert.match(fs.readFileSync(path.join(outPreview, 'robots.txt'), 'utf8'), /Disallow: \//);
+  for (const L of locales) {
+    for (const p of PAGES) {
+      assert.match(fs.readFileSync(path.join(outPreview, L.locale, `${p}.html`), 'utf8'), /noindex/, `preview ${L.locale}/${p}.html must be noindex`);
+    }
+  }
 
-  assert.doesNotMatch(fs.readFileSync(path.join(outProd, 'en', 'index.html'), 'utf8'), /noindex/i);
+  // Production build: no noindex on any of the 321 pages, Allow: / + Sitemap, valid 321-URL sitemap.xml
+  const prodRobots = fs.readFileSync(path.join(outProd, 'robots.txt'), 'utf8');
+  assert.match(prodRobots, /Allow: \//);
+  assert.doesNotMatch(prodRobots, /Disallow: \//);
+  assert.match(prodRobots, new RegExp(`Sitemap: ${SITE_URL.replace(/\./g, '\\.')}/sitemap\\.xml`));
   assert.doesNotMatch(fs.readFileSync(path.join(outProd, 'index.html'), 'utf8'), /noindex/i);
-  assert.match(fs.readFileSync(path.join(outProd, 'robots.txt'), 'utf8'), /Allow: \//);
+  for (const L of locales) {
+    for (const p of PAGES) {
+      assert.doesNotMatch(fs.readFileSync(path.join(outProd, L.locale, `${p}.html`), 'utf8'), /noindex/i, `prod ${L.locale}/${p}.html must not have noindex`);
+    }
+  }
+
+  const sitemapPath = path.join(outProd, 'sitemap.xml');
+  assert.ok(fs.existsSync(sitemapPath), 'production build must emit sitemap.xml');
+  const sitemap = fs.readFileSync(sitemapPath, 'utf8');
+  assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
+  assert.match(sitemap, /xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9"/);
+  assert.match(sitemap, /xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/);
+
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(locs.length, 321, 'sitemap.xml must list all 321 pages (root + 40 locales x 8 pages)');
+  assert.equal(new Set(locs).size, 321, 'sitemap.xml URLs must be unique');
+  for (const loc of locs) {
+    assert.ok(loc.startsWith(`${SITE_URL}/`), `unexpected sitemap host: ${loc}`);
+    const rel = loc === `${SITE_URL}/` ? 'index.html' : loc.slice(SITE_URL.length + 1);
+    assert.ok(fs.existsSync(path.join(outProd, rel)), `sitemap loc missing on disk: ${loc}`);
+  }
+  const urlBlocks = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+  assert.equal(urlBlocks.length, 321);
+  for (const block of urlBlocks) {
+    const xhtmlLinks = [...block.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g)];
+    assert.equal(xhtmlLinks.length, 41, 'each sitemap <url> must have 40 locale hreflangs + x-default');
+  }
 });
 
 test('deploy preparation: root netlify.toml switches publish to site-v1/out, keeps CSP, redirects aeplatform.online -> aeplatform.app, preserves coming-soon fallback', () => {

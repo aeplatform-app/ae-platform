@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(ROOT, 'out');
+export const SITE_URL = 'https://aeplatform.app';
 export const PAGES = ['index', 'pricing', 'download', 'credits', 'privacy', 'terms', 'imprint', 'refund'];
 export const LEGAL_PAGES = ['privacy', 'terms', 'imprint', 'refund'];
 const LEGAL = new Set(LEGAL_PAGES);
@@ -120,11 +121,25 @@ h1{font-size:clamp(28px,6vw,48px);margin:.4em 0}.lead{font-size:1.25em}.muted{co
 .btn.disabled{opacity:.5;cursor:not-allowed}.engines{padding-inline-start:20px}.table{overflow-x:auto}table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #2a2a36;padding:6px;text-align:start;vertical-align:top;overflow-wrap:anywhere}
 footer{color:var(--muted);font-size:14px;border-top:1px solid #2a2a36;margin-top:48px}.langs a{margin-inline-end:6px}.mt-note{font-style:italic}`;
 
+export function renderSitemap(locales) {
+  const urls = [];
+  const rootAlts = locales.map((x) => `    <xhtml:link rel="alternate" hreflang="${x.locale}" href="${SITE_URL}/${x.locale}/index.html"/>`).join('\n');
+  urls.push(`  <url>\n    <loc>${SITE_URL}/</loc>\n${rootAlts}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/en/index.html"/>\n  </url>`);
+  for (const L of locales) {
+    for (const p of PAGES) {
+      const alts = locales.map((x) => `    <xhtml:link rel="alternate" hreflang="${x.locale}" href="${SITE_URL}/${x.locale}/${p}.html"/>`).join('\n');
+      urls.push(`  <url>\n    <loc>${SITE_URL}/${L.locale}/${p}.html</loc>\n${alts}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/en/${p}.html"/>\n  </url>`);
+    }
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
+}
+
 export function renderPage(L, page, locales, credits, options = {}) {
   const production = Boolean(options.production);
   const s = L.s;
   const title = page === 'index' ? 'UAOS Music' : `${page === 'credits' ? s.attributions_title : (LEGAL.has(page) ? legalTitle(s, page) : s[page + '_title'])} — UAOS Music`;
-  const alt = locales.map((x) => `<link rel="alternate" hreflang="${x.locale}" href="../${x.locale}/${page}.html">`).join('');
+  const alt = locales.map((x) => `<link rel="alternate" hreflang="${x.locale}" href="../${x.locale}/${page}.html">`).join('')
+    + `<link rel="alternate" hreflang="x-default" href="../en/${page}.html">`;
   const robotsMeta = production ? '' : '<meta name="robots" content="noindex,nofollow">';
   return `<!doctype html><html lang="${L.locale}" dir="${L.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 ${robotsMeta}<title>${esc(title)}</title>${alt}<link rel="stylesheet" href="../site.css"></head>
@@ -136,7 +151,15 @@ export function build(out = OUT, options = {}) {
   const locales = loadLocales(), credits = loadCredits();
   fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'site.css'), CSS);
-  fs.writeFileSync(path.join(out, 'robots.txt'), production ? 'User-agent: *\nAllow: /\n' : 'User-agent: *\nDisallow: /\n');
+  fs.writeFileSync(
+    path.join(out, 'robots.txt'),
+    production
+      ? `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`
+      : 'User-agent: *\nDisallow: /\n'
+  );
+  if (production) {
+    fs.writeFileSync(path.join(out, 'sitemap.xml'), renderSitemap(locales));
+  }
   for (const L of locales) {
     fs.mkdirSync(path.join(out, L.locale), { recursive: true });
     for (const p of PAGES) fs.writeFileSync(path.join(out, L.locale, p + '.html'), renderPage(L, p, locales, credits, { production }));
@@ -144,7 +167,7 @@ export function build(out = OUT, options = {}) {
   const list = locales.map((x) => `<li><a href="${x.locale}/index.html" lang="${x.locale}" hreflang="${x.locale}">${esc(x.nativeName)} (${x.locale}) — ${esc(x.s.brand_title)}</a></li>`).join('');
   const robotsMeta = production ? '' : '<meta name="robots" content="noindex,nofollow">';
   fs.writeFileSync(path.join(out, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${robotsMeta}<title>UAOS Music</title><link rel="stylesheet" href="site.css"></head><body><main><h1>UAOS Music</h1><ul>${list}</ul></main></body></html>\n`);
-  return { locales: locales.length, pages: locales.length * PAGES.length + 1, production };
+  return { locales: locales.length, pages: locales.length * PAGES.length + 1, production, sitemap: production };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
