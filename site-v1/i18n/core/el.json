@@ -1,0 +1,23 @@
+{
+  "locale": "el",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "https://aeplatform.app/en-us/products/uaos-music/",
+    "https://aeplatform.app/en-gb/contact/"
+  ],
+  "strings": {
+    "brand_title": "AE Platform και UAOS Music",
+    "location": "Νυρεμβέργη, Γερμανία",
+    "contact_email": "admin@aeplatform.app",
+    "tagline_one_app": "Μία εφαρμογή. Τρεις εκδόσεις. Ένας πράκτορας.",
+    "tagline_unified_agent": "Ένας ενιαίος μουσικός πράκτορας.",
+    "overview": "Ένας έξυπνος χώρος εργασίας συντονίζει την επιδιόρθωση MIDI, την ενορχήστρωση, τη φωνητική εισαγωγή, την ανάλυση και την εξαγωγή — με έναν μουσικό πράκτορα που συγκεντρώνει όλα τα δημιουργικά εργαλεία σε ένα σημείο.",
+    "engine_music_agent": "Μουσικός πράκτορας",
+    "engine_midi_rescue": "Μηχανή διάσωσης MIDI",
+    "engine_arrange_mode": "Λειτουργία ενορχήστρωσης",
+    "engine_vocal_input": "Μηχανή φωνητικής εισαγωγής",
+    "engine_analysis_export": "Ροή εργασίας Ανάλυσης / Εξαγωγής / Έργου",
+    "deliverables_summary": "Το UAOS Music έχει σχεδιαστεί ως ολοκληρωμένη εφαρμογή επιφάνειας εργασίας για Windows, παρέχοντας επαληθευμένα αρχεία Standard MIDI, ήχο προεπισκόπησης, ξεχωριστά κανάλια (stems) και αρχεία έργων πολλαπλών καναλιών."
+  }
+}

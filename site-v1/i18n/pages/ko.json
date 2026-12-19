@@ -1,0 +1,26 @@
+{
+  "locale": "ko",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "coordination/OWNER_DECISIONS.md",
+    "i18n/website-g2/en.json"
+  ],
+  "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
+  "strings": {
+    "pricing_title": "가격",
+    "price_launch": "출시 가격: 29 €",
+    "price_regular": "출시 후 정상 가격: 39 €",
+    "buy_button": "UAOS Music 구매",
+    "download_title": "다운로드",
+    "download_windows": "Windows용 다운로드",
+    "coming_soon": "곧 출시",
+    "privacy_title": "개인정보 처리방침",
+    "terms_title": "이용 약관",
+    "imprint_title": "사업자 정보",
+    "refund_title": "철회 및 환불",
+    "attributions_title": "출처 및 라이선스",
+    "attributions_intro": "UAOS Music은 오픈 라이선스 음원 녹음을 사용합니다. 각 출처와 라이선스는 아래에 나와 있습니다.",
+    "machine_translated_note": "이 페이지는 기계 번역되었습니다."
+  }
+}

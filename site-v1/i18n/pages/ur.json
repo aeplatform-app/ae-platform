@@ -1,0 +1,26 @@
+{
+  "locale": "ur",
+  "dir": "rtl",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "coordination/OWNER_DECISIONS.md",
+    "i18n/website-g2/en.json"
+  ],
+  "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
+  "strings": {
+    "pricing_title": "قیمتیں",
+    "price_launch": "لانچ قیمت: 29 €",
+    "price_regular": "لانچ کے بعد عام قیمت: 39 €",
+    "buy_button": "UAOS Music خریدیں",
+    "download_title": "ڈاؤن لوڈ",
+    "download_windows": "Windows کے لیے ڈاؤن لوڈ کریں",
+    "coming_soon": "جلد آ رہا ہے",
+    "privacy_title": "رازداری کی پالیسی",
+    "terms_title": "استعمال کی شرائط",
+    "imprint_title": "ناشر کی معلومات",
+    "refund_title": "واپسی اور رقم کی واپسی",
+    "attributions_title": "ماخذ اور لائسنس",
+    "attributions_intro": "UAOS Music کھلے لائسنس والی صوتی ریکارڈنگز استعمال کرتا ہے۔ ہر ماخذ اور اس کا لائسنس نیچے درج ہے۔",
+    "machine_translated_note": "یہ صفحہ مشینی ترجمہ شدہ ہے۔"
+  }
+}

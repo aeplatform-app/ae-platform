@@ -1,0 +1,26 @@
+{
+  "locale": "ja",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "coordination/OWNER_DECISIONS.md",
+    "i18n/website-g2/en.json"
+  ],
+  "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
+  "strings": {
+    "pricing_title": "価格",
+    "price_launch": "発売記念価格: 29 €",
+    "price_regular": "発売後の通常価格: 39 €",
+    "buy_button": "UAOS Music を購入",
+    "download_title": "ダウンロード",
+    "download_windows": "Windows 版をダウンロード",
+    "coming_soon": "近日公開",
+    "privacy_title": "プライバシーポリシー",
+    "terms_title": "利用規約",
+    "imprint_title": "運営者情報",
+    "refund_title": "撤回と返金",
+    "attributions_title": "クレジットとライセンス",
+    "attributions_intro": "UAOS Music はオープンライセンスの音源録音を使用しています。各ソースとそのライセンスを以下に記載します。",
+    "machine_translated_note": "このページは機械翻訳されています。"
+  }
+}

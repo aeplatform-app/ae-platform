@@ -1,0 +1,23 @@
+{
+  "locale": "zh-TW",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "https://aeplatform.app/en-us/products/uaos-music/",
+    "https://aeplatform.app/en-gb/contact/"
+  ],
+  "strings": {
+    "brand_title": "AE 平台與 UAOS 音樂",
+    "location": "德國 紐倫堡",
+    "contact_email": "admin@aeplatform.app",
+    "tagline_one_app": "一個應用程式。三個版本。一個代理。",
+    "tagline_unified_agent": "一個統一的音樂代理。",
+    "overview": "單一智慧工作區協調 MIDI 修復、編曲、語音輸入、分析與匯出——由一個音樂代理在單一處所協調所有創作工具。",
+    "engine_music_agent": "音樂代理",
+    "engine_midi_rescue": "MIDI 救援引擎",
+    "engine_arrange_mode": "編曲模式",
+    "engine_vocal_input": "語音輸入引擎",
+    "engine_analysis_export": "分析 / 匯出 / 專案工作流程",
+    "deliverables_summary": "UAOS Music 建構為整合式 Windows 桌面應用程式，提供經驗證的標準 MIDI、預覽音訊、分軌音檔（stems）與多軌專案封存。"
+  }
+}

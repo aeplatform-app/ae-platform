@@ -1,0 +1,26 @@
+{
+  "locale": "ta",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "coordination/OWNER_DECISIONS.md",
+    "i18n/website-g2/en.json"
+  ],
+  "note": "UI labels only. Legal page bodies (privacy, terms, imprint, refund) are authoritative in German and not translated here.",
+  "strings": {
+    "pricing_title": "விலைப்பட்டியல்",
+    "price_launch": "அறிமுக விலை: 29 €",
+    "price_regular": "அறிமுகத்திற்குப் பிந்தைய வழக்கமான விலை: 39 €",
+    "buy_button": "UAOS Music வாங்குக",
+    "download_title": "பதிவிறக்கம்",
+    "download_windows": "Windows-க்காக பதிவிறக்குக",
+    "coming_soon": "விரைவில் வருகிறது",
+    "privacy_title": "தனியுரிமைக் கொள்கை",
+    "terms_title": "பயன்பாட்டு விதிமுறைகள்",
+    "imprint_title": "வெளியீட்டாளர் விவரம்",
+    "refund_title": "ரத்து மற்றும் பணம் திரும்பப்பெறுதல்",
+    "attributions_title": "நன்றிகள் மற்றும் உரிமங்கள்",
+    "attributions_intro": "UAOS Music திறந்த உரிமம் பெற்ற ஒலிப்பதிவுகளைப் பயன்படுத்துகிறது. ஒவ்வொரு மூலமும் அதன் உரிமமும் கீழே பட்டியலிடப்பட்டுள்ளன.",
+    "machine_translated_note": "இந்தப் பக்கம் இயந்திர மொழிபெயர்ப்பு செய்யப்பட்டது."
+  }
+}

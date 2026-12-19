@@ -1,0 +1,24 @@
+{
+  "locale": "ar",
+  "dir": "rtl",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "https://aeplatform.app/en-us/products/uaos-music/",
+    "https://aeplatform.app/en-gb/contact/",
+    "https://aeplatform.app/de/support/"
+  ],
+  "strings": {
+    "brand_title": "منصة AE وUAOS للموسيقى",
+    "location": "نورنبيرغ، ألمانيا",
+    "contact_email": "admin@aeplatform.app",
+    "tagline_one_app": "تطبيق واحد. ثلاث إصدارات. وكيل واحد.",
+    "tagline_unified_agent": "وكيل موسيقي موحد واحد.",
+    "overview": "تنسق مساحة عمل ذكية واحدة إصلاح MIDI والتوزيع الموسيقي والإدخال الصوتي والتحليل والتصدير عبر وكيل موسيقي واحد يجمع الأدوات الإبداعية في مكان واحد.",
+    "engine_music_agent": "وكيل الموسيقى",
+    "engine_midi_rescue": "محرك إنقاذ MIDI",
+    "engine_arrange_mode": "وضع التوزيع",
+    "engine_vocal_input": "محرك الإدخال الصوتي",
+    "engine_analysis_export": "سير عمل التحليل والتصدير والمشاريع",
+    "deliverables_summary": "بُنيت UAOS Music كتطبيق مكتبي متكامل لنظام Windows لتسليم ملفات Standard MIDI موثقة وصوت معاينة ومسارات منفصلة (Stems) وأرشيفات مشاريع متعددة المسارات."
+  }
+}

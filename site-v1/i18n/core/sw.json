@@ -1,0 +1,23 @@
+{
+  "locale": "sw",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "https://aeplatform.app/en-us/products/uaos-music/",
+    "https://aeplatform.app/en-gb/contact/"
+  ],
+  "strings": {
+    "brand_title": "AE Platform na UAOS Music",
+    "location": "Nuremberg, Ujerumani",
+    "contact_email": "admin@aeplatform.app",
+    "tagline_one_app": "Programu moja. Matoleo matatu. Wakala mmoja.",
+    "tagline_unified_agent": "Wakala mmoja wa Muziki aliyeunganishwa.",
+    "overview": "Nafasi moja mahiri ya kazi huratibu ukarabati wa MIDI, mpangilio wa muziki, uingizaji wa sauti, uchanganuzi na uhamishaji — ikiwa na Wakala mmoja wa Muziki anayeunganisha zana zote za ubunifu mahali pamoja.",
+    "engine_music_agent": "Wakala wa Muziki",
+    "engine_midi_rescue": "Injini ya Uokoaji wa MIDI",
+    "engine_arrange_mode": "Hali ya Mpangilio",
+    "engine_vocal_input": "Injini ya Uingizaji wa Sauti",
+    "engine_analysis_export": "Mtiririko wa Uchanganuzi / Uhamishaji / Mradi",
+    "deliverables_summary": "UAOS Music imeundwa kama programu jumuishi ya kompyuta ya Windows inayotoa faili za Standard MIDI zilizothibitishwa, sauti ya hakikisho, njia tofauti za sauti (stems) na hifadhi za miradi ya njia nyingi."
+  }
+}

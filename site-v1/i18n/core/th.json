@@ -1,0 +1,23 @@
+{
+  "locale": "th",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "https://aeplatform.app/en-us/products/uaos-music/",
+    "https://aeplatform.app/en-gb/contact/"
+  ],
+  "strings": {
+    "brand_title": "AE Platform และ UAOS Music",
+    "location": "นูเรมเบิร์ก, เยอรมนี",
+    "contact_email": "admin@aeplatform.app",
+    "tagline_one_app": "แอปเดียว สามรุ่น เอเจนต์เดียว",
+    "tagline_unified_agent": "เอเจนต์ดนตรีแบบครบวงจรหนึ่งเดียว",
+    "overview": "พื้นที่ทำงานอัจฉริยะหนึ่งเดียวที่ประสานการซ่อมแซม MIDI การเรียบเรียง การป้อนเสียงร้อง การวิเคราะห์ และการส่งออก โดยมีเอเจนต์ดนตรีหนึ่งเดียวคอยเชื่อมเครื่องมือสร้างสรรค์ทั้งหมดไว้ในที่เดียว",
+    "engine_music_agent": "เอเจนต์ดนตรี",
+    "engine_midi_rescue": "เอนจินกู้คืน MIDI",
+    "engine_arrange_mode": "โหมดเรียบเรียง",
+    "engine_vocal_input": "เอนจินรับเสียงร้อง",
+    "engine_analysis_export": "เวิร์กโฟลว์วิเคราะห์ / ส่งออก / โปรเจกต์",
+    "deliverables_summary": "UAOS Music พัฒนาเป็นแอปพลิเคชันเดสก์ท็อปสำหรับ Windows แบบครบวงจร ซึ่งส่งออกไฟล์ Standard MIDI ที่ตรวจสอบแล้ว เสียงตัวอย่าง สเต็ม และไฟล์เก็บถาวรโปรเจกต์หลายแทร็ก"
+  }
+}

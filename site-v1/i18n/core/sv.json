@@ -1,0 +1,23 @@
+{
+  "locale": "sv",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "https://aeplatform.app/en-us/products/uaos-music/",
+    "https://aeplatform.app/en-gb/contact/"
+  ],
+  "strings": {
+    "brand_title": "AE Platform & UAOS Music",
+    "location": "Nürnberg, Tyskland",
+    "contact_email": "admin@aeplatform.app",
+    "tagline_one_app": "En app. Tre utgåvor. En agent.",
+    "tagline_unified_agent": "En enhetlig musikagent.",
+    "overview": "En intelligent arbetsyta samordnar MIDI-reparation, arrangemang, röstinmatning, analys och export — med en musikagent som samlar alla kreativa verktyg på ett ställe.",
+    "engine_music_agent": "Musikagent",
+    "engine_midi_rescue": "MIDI-räddningsmotor",
+    "engine_arrange_mode": "Arrangemangsläge",
+    "engine_vocal_input": "Röstinmatningsmotor",
+    "engine_analysis_export": "Arbetsflöde för analys, export och projekt",
+    "deliverables_summary": "UAOS Music är byggd som en integrerad Windows-skrivbordsapp som levererar verifierad Standard MIDI, förhandslyssningsljud, stems och flerspårsprojektarkiv."
+  }
+}

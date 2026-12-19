@@ -1,0 +1,26 @@
+{
+  "locale": "bg",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "coordination/OWNER_DECISIONS.md",
+    "i18n/website-g2/en.json"
+  ],
+  "note": "UI labels only. Legal page bodies (privacy, terms, imprint, refund) are authoritative in German and not translated here.",
+  "strings": {
+    "pricing_title": "Цени",
+    "price_launch": "Начална цена: 29 €",
+    "price_regular": "Редовна цена след пускане: 39 €",
+    "buy_button": "Купи UAOS Music",
+    "download_title": "Изтегляне",
+    "download_windows": "Изтегляне за Windows",
+    "coming_soon": "Очаквайте скоро",
+    "privacy_title": "Политика за поверителност",
+    "terms_title": "Условия за ползване",
+    "imprint_title": "Правна информация",
+    "refund_title": "Отказ и възстановяване на суми",
+    "attributions_title": "Източници и лицензи",
+    "attributions_intro": "UAOS Music използва звукозаписи с отворени лицензи. Всеки източник и неговият лиценз са посочени по-долу.",
+    "machine_translated_note": "Тази страница е преведена машинно."
+  }
+}

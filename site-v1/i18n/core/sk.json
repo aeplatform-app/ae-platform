@@ -1,0 +1,23 @@
+{
+  "locale": "sk",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "https://aeplatform.app/en-us/products/uaos-music/",
+    "https://aeplatform.app/en-gb/contact/"
+  ],
+  "strings": {
+    "brand_title": "AE Platform a UAOS Music",
+    "location": "Norimberg, Nemecko",
+    "contact_email": "admin@aeplatform.app",
+    "tagline_one_app": "Jedna aplikácia. Tri edície. Jeden agent.",
+    "tagline_unified_agent": "Jeden zjednotený hudobný agent.",
+    "overview": "Jeden inteligentný pracovný priestor koordinuje opravu MIDI, aranžovanie, hlasový vstup, analýzu a export — s jedným hudobným agentom, ktorý prepája všetky tvorivé nástroje na jednom mieste.",
+    "engine_music_agent": "Hudobný agent",
+    "engine_midi_rescue": "Nástroj na záchranu MIDI",
+    "engine_arrange_mode": "Režim aranžovania",
+    "engine_vocal_input": "Nástroj na hlasový vstup",
+    "engine_analysis_export": "Pracovný postup Analýza / Export / Projekt",
+    "deliverables_summary": "UAOS Music je vytvorená ako integrovaná desktopová aplikácia pre Windows, ktorá prináša overené súbory Standard MIDI, náhľadové audio, stemy a viacstopové archívy projektov."
+  }
+}
