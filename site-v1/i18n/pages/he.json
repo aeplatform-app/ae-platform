@@ -1,0 +1,26 @@
+{
+  "locale": "he",
+  "dir": "rtl",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "coordination/OWNER_DECISIONS.md",
+    "i18n/website-g2/en.json"
+  ],
+  "note": "UI labels only. Legal page bodies (privacy, terms, imprint, refund) are authoritative in German and not translated here.",
+  "strings": {
+    "pricing_title": "מחירים",
+    "price_launch": "מחיר השקה: 29 €",
+    "price_regular": "מחיר רגיל לאחר ההשקה: 39 €",
+    "buy_button": "רכישת UAOS Music",
+    "download_title": "הורדה",
+    "download_windows": "הורדה עבור Windows",
+    "coming_soon": "בקרוב",
+    "privacy_title": "מדיניות פרטיות",
+    "terms_title": "תנאי שימוש",
+    "imprint_title": "פרטי המפרסם",
+    "refund_title": "ביטול והחזרים",
+    "attributions_title": "קרדיטים ורישיונות",
+    "attributions_intro": "UAOS Music משתמשת בהקלטות שמע ברישיון פתוח. כל מקור ורישיונו מפורטים להלן.",
+    "machine_translated_note": "עמוד זה תורגם באמצעות תרגום מכונה."
+  }
+}

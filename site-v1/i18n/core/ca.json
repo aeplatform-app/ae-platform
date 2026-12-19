@@ -1,0 +1,23 @@
+{
+  "locale": "ca",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "https://aeplatform.app/en-us/products/uaos-music/",
+    "https://aeplatform.app/en-gb/contact/"
+  ],
+  "strings": {
+    "brand_title": "AE Platform i UAOS Music",
+    "location": "Nuremberg, Alemanya",
+    "contact_email": "admin@aeplatform.app",
+    "tagline_one_app": "Una aplicació. Tres edicions. Un agent.",
+    "tagline_unified_agent": "Un sol agent musical unificat.",
+    "overview": "Un espai de treball intel·ligent coordina la reparació MIDI, els arranjaments, l’entrada de veu, l’anàlisi i l’exportació — amb un sol agent musical que reuneix totes les eines creatives en un mateix lloc.",
+    "engine_music_agent": "Agent musical",
+    "engine_midi_rescue": "Motor de recuperació MIDI",
+    "engine_arrange_mode": "Mode d’arranjament",
+    "engine_vocal_input": "Motor d’entrada vocal",
+    "engine_analysis_export": "Flux de treball d’Anàlisi / Exportació / Projecte",
+    "deliverables_summary": "UAOS Music està dissenyada com una aplicació d’escriptori integrada per a Windows que ofereix fitxers Standard MIDI verificats, àudio de previsualització, pistes separades (stems) i arxius de projecte multipista."
+  }
+}

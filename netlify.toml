@@ -1,39 +1,46 @@
+# Production deploy configuration for aeplatform.app (site-v1).
+# Fallback: coming-soon page remains intact in public/ and on the fallback branch.
+# Legal gate: do NOT deploy to production while any site-v1/legal/de/*.html contains "[OWNER".
 [build]
-  publish = "public"
-  command = "echo static-coming-soon"
+  command = "node site-v1/build.mjs --prod"
+  publish = "site-v1/out"
+
+[context.deploy-preview]
+  command = "node site-v1/build.mjs"
+
+[context.branch-deploy]
+  command = "node site-v1/build.mjs"
+
+# Domain redirect: aeplatform.online -> aeplatform.app (301 permanent).
+# Deliberately no catch-all 200 rewrite: a missing page must remain missing.
+[[redirects]]
+  from = "https://aeplatform.online/*"
+  to = "https://aeplatform.app/:splat"
+  status = 301
+  force = true
 
 [[redirects]]
-  from = "/jobcenter"
-  to = "/jobcenter/index.html"
-  status = 200
+  from = "https://www.aeplatform.online/*"
+  to = "https://aeplatform.app/:splat"
+  status = 301
+  force = true
 
 [[redirects]]
-  from = "/jobcenter/"
-  to = "/jobcenter/index.html"
-  status = 200
+  from = "http://aeplatform.online/*"
+  to = "https://aeplatform.app/:splat"
+  status = 301
+  force = true
 
 [[redirects]]
-  from = "/status"
-  to = "/status/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/status/"
-  to = "/status/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "http://www.aeplatform.online/*"
+  to = "https://aeplatform.app/:splat"
+  status = 301
+  force = true
 
 [[headers]]
   for = "/*"
   [headers.values]
-    Cache-Control = "no-store, no-cache, must-revalidate, max-age=0"
-    Pragma = "no-cache"
-    Expires = "0"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "no-referrer"
     X-Frame-Options = "DENY"
-    Content-Security-Policy = "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'none'; connect-src 'none'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'none'; connect-src 'none'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"

@@ -1,0 +1,23 @@
+{
+  "locale": "ms",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "https://aeplatform.app/en-us/products/uaos-music/",
+    "https://aeplatform.app/en-gb/contact/"
+  ],
+  "strings": {
+    "brand_title": "AE Platform & UAOS Music",
+    "location": "Nuremberg, Jerman",
+    "contact_email": "admin@aeplatform.app",
+    "tagline_one_app": "Satu aplikasi. Tiga edisi. Satu ejen.",
+    "tagline_unified_agent": "Satu Ejen Muzik bersepadu.",
+    "overview": "Satu ruang kerja pintar menyelaraskan pembaikan MIDI, gubahan, input suara, analisis dan eksport — dengan satu Ejen Muzik yang menghimpunkan semua alat kreatif di satu tempat.",
+    "engine_music_agent": "Ejen Muzik",
+    "engine_midi_rescue": "Enjin Pemulihan MIDI",
+    "engine_arrange_mode": "Mod Gubahan",
+    "engine_vocal_input": "Enjin Input Vokal",
+    "engine_analysis_export": "Aliran kerja Analisis / Eksport / Projek",
+    "deliverables_summary": "UAOS Music dibina sebagai aplikasi desktop Windows bersepadu yang menghasilkan fail Standard MIDI yang disahkan, audio pratonton, stem dan arkib projek berbilang trek."
+  }
+}

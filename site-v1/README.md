@@ -1,7 +1,8 @@
-# UAOS Music site v1 (aeplatform.app) — draft, not live
-Build: `node site-v1/build.mjs` → `site-v1/out/` (20 locales × pricing, download, credits, privacy, terms, imprint).
-Test: `node --test site-v1/site.test.mjs`.
-Not wired into `netlify.toml` (live site still publishes `public/`). Switching = publishing = owner decision.
-Open before launch (owner): Paddle checkout link (buy button disabled), signed Windows installer link (download disabled),
-legal texts for privacy / terms / Impressum (pages show "coming soon" only), remove `noindex` at launch.
-Strings: copied from uaos-music-private-qa i18n/website-g2 and website-g2b; credits from ATTRIBUTIONS.md.
+# UAOS Music site v1 (aeplatform.app)
+- Language registry: `site-v1/i18n/languages.json` (40 locales: Tier A = `ar`, `en`, `de`; Tier B = 37 locales with visible machine-translation footer note; schema supports Tier C up to 100).
+- Preview build (keeps `noindex` and `Disallow: /`): `node site-v1/build.mjs` → `site-v1/out/`.
+- Production build (removes `noindex`, allows indexing, keeps CSP and disabled buy/download buttons): `node site-v1/build.mjs --prod` → `site-v1/out/`.
+- Legal gate check: `node site-v1/build.mjs --check-legal` (blocks deployment while any `site-v1/legal/de/*.html` contains `[OWNER`).
+- Test: `node --test site-v1/site.test.mjs`.
+- Deploy prep: root `netlify.toml` targets `site-v1/out` with 301 redirect `aeplatform.online` → `aeplatform.app`; `public/` and `main` preserve the coming-soon fallback.
+- Open before launch (owner): fill `OWNER_LEGAL_FIELDS.md` to clear `[OWNER` placeholders in `legal/de/*.html`, Paddle checkout link (buy button stays disabled), signed Windows installer link (download stays disabled).

@@ -1,0 +1,26 @@
+{
+  "locale": "sw",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "coordination/OWNER_DECISIONS.md",
+    "i18n/website-g2/en.json"
+  ],
+  "note": "UI labels only. Legal page bodies (privacy, terms, imprint, refund) are authoritative in German and not translated here.",
+  "strings": {
+    "pricing_title": "Bei",
+    "price_launch": "Bei ya uzinduzi: 29 €",
+    "price_regular": "Bei ya kawaida baada ya uzinduzi: 39 €",
+    "buy_button": "Nunua UAOS Music",
+    "download_title": "Pakua",
+    "download_windows": "Pakua kwa Windows",
+    "coming_soon": "Inakuja hivi karibuni",
+    "privacy_title": "Sera ya Faragha",
+    "terms_title": "Masharti ya Matumizi",
+    "imprint_title": "Taarifa za Mchapishaji",
+    "refund_title": "Kujiondoa na Marejesho",
+    "attributions_title": "Vyanzo na Leseni",
+    "attributions_intro": "UAOS Music hutumia rekodi za sauti zenye leseni huria. Kila chanzo na leseni yake vimeorodheshwa hapa chini.",
+    "machine_translated_note": "Ukurasa huu umetafsiriwa kwa mashine."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "locale": "hu",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "https://aeplatform.app/en-us/products/uaos-music/",
+    "https://aeplatform.app/en-gb/contact/"
+  ],
+  "strings": {
+    "brand_title": "AE Platform és UAOS Music",
+    "location": "Nürnberg, Németország",
+    "contact_email": "admin@aeplatform.app",
+    "tagline_one_app": "Egy alkalmazás. Három kiadás. Egy ügynök.",
+    "tagline_unified_agent": "Egyetlen egységes zenei ügynök.",
+    "overview": "Egyetlen intelligens munkaterület hangolja össze a MIDI-javítást, a hangszerelést, a hangbevitelt, az elemzést és az exportálást — egy zenei ügynökkel, amely minden kreatív eszközt egy helyen egyesít.",
+    "engine_music_agent": "Zenei ügynök",
+    "engine_midi_rescue": "MIDI-helyreállító motor",
+    "engine_arrange_mode": "Hangszerelő mód",
+    "engine_vocal_input": "Énekbeviteli motor",
+    "engine_analysis_export": "Elemzési / Exportálási / Projekt-munkafolyamat",
+    "deliverables_summary": "A UAOS Music integrált Windows asztali alkalmazásként készül, amely ellenőrzött Standard MIDI fájlokat, előnézeti hangot, sávokat (stems) és többsávos projektarchívumokat állít elő."
+  }
+}
