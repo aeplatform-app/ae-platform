@@ -365,3 +365,7 @@ body.uaos-unified .topbar nav.lang :is(summary,a):focus-visible{outline:2px soli
  body.uaos-unified .topbar nav.lang .lang-picker>summary{max-width:140px!important;gap:4px!important;padding:6px 8px!important}
  body.uaos-unified .topbar nav.lang .lang-picker>.lang-dropdown{inset:auto!important;top:calc(100% + 6px)!important;left:8px!important;right:8px!important;width:auto!important;max-width:none!important;grid-template-columns:minmax(0,1fr)!important;max-height:65vh!important}
 }
+
+.btn.disabled,.btn[aria-disabled="true"]{opacity:.6;cursor:not-allowed;pointer-events:none}
+.edition-card .ba-feature-list li{display:block;position:relative;padding-inline-start:16px;line-height:1.55}
+.edition-card .ba-feature-list li::before{position:absolute;inset-inline-start:0;top:0}
