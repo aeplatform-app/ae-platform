@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { build, checkLegalGate, loadLocales, loadRegistry, LEGAL_PAGES, PAGES, SITE_URL } from './build.mjs';
+import { build, checkLegalGate, isValidPaddleCheckoutUrl, loadLocales, loadRegistry, LEGAL_PAGES, PAGES, SITE_URL, TRIAL_RELEASE_TAG, TRIAL_RELEASE_URL } from './build.mjs';
 
 const outPreview = fs.mkdtempSync(path.join(os.tmpdir(), 'site-v1-preview-'));
 const outProd = fs.mkdtempSync(path.join(os.tmpdir(), 'site-v1-prod-'));
@@ -198,22 +198,86 @@ test('visible machine-translation note appears in footer for Tier B/C and is omi
   }
 });
 
-test('owner decisions: one product, 29 € launch / 39 € regular; buy and download stay disabled until Paddle and a signed build exist', () => {
+test('owner decisions: one product, 29 € launch / 39 € regular; buy stays hidden (coming soon) unless PADDLE_LIVE=true + Paddle checkout link', () => {
   for (const out of [outPreview, outProd]) {
     const de = fs.readFileSync(path.join(out, 'de', 'pricing.html'), 'utf8');
     assert.match(de, /29 €/);
     assert.match(de, /39 €/);
-    assert.match(de, /aria-disabled="true">UAOS Music kaufen/);
+    assert.doesNotMatch(de, /data-paddle-buy="true"/);
+    assert.match(de, /data-buy-status="coming-soon">Demnächst verfügbar/);
+    const ar = fs.readFileSync(path.join(out, 'ar', 'pricing.html'), 'utf8');
+    assert.doesNotMatch(ar, /data-paddle-buy="true"/);
+    assert.match(ar, /data-buy-status="coming-soon">قريبًا/);
     for (const L of loadLocales()) {
       const idx = fs.readFileSync(path.join(out, L.locale, 'index.html'), 'utf8');
       assert.ok(!idx.includes(L.s.tagline_one_app), `${L.locale}: old "three editions" tagline must not appear`);
       const pr = fs.readFileSync(path.join(out, L.locale, 'pricing.html'), 'utf8');
-      assert.match(pr, /aria-disabled="true"/, `${L.locale}: buy button must stay disabled`);
+      assert.doesNotMatch(pr, /data-paddle-buy="true"/, `${L.locale}: buy button must stay hidden by default`);
+      assert.ok(pr.includes(`data-buy-status="coming-soon">${L.s.coming_soon}`), `${L.locale}: pricing must display coming soon`);
       const dl = fs.readFileSync(path.join(out, L.locale, 'download.html'), 'utf8');
-      assert.match(dl, /aria-disabled="true"/, `${L.locale}: download button must stay disabled`);
       assert.doesNotMatch(dl, /\.exe|\.msi/);
     }
   }
+});
+
+test('download page links the trial version to the public GitHub Release v1.0.8-trial across all 40 locales (never full build)', () => {
+  assert.equal(TRIAL_RELEASE_URL, `https://github.com/aeplatform-app/uaos-music-downloads/releases/tag/${TRIAL_RELEASE_TAG}`);
+  for (const out of [outPreview, outProd]) {
+    for (const L of loadLocales()) {
+      const dl = fs.readFileSync(path.join(out, L.locale, 'download.html'), 'utf8');
+      assert.ok(
+        dl.includes(`href="${TRIAL_RELEASE_URL}" rel="noopener noreferrer" data-trial-release="true"`),
+        `${L.locale}: download page must link trial button to ${TRIAL_RELEASE_URL}`
+      );
+      assert.ok(dl.includes(L.s.download_windows), `${L.locale}: download button label missing`);
+      assert.ok(dl.includes(`data-release-tag="${TRIAL_RELEASE_TAG}"`), `${L.locale}: release tag missing`);
+      assert.doesNotMatch(dl, /\.exe|\.msi|r2\.dev|Customer-Setup|uaos-music-full-private/i);
+    }
+  }
+});
+
+test('buy button gating: renders ONLY when PADDLE_LIVE=true AND a valid Paddle checkout link is provided; fails closed otherwise', () => {
+  assert.equal(isValidPaddleCheckoutUrl('https://buy.paddle.com/product/pro_01test'), true);
+  assert.equal(isValidPaddleCheckoutUrl('https://pay.paddle.com/checkout/123'), true);
+  assert.equal(isValidPaddleCheckoutUrl('http://buy.paddle.com/product/pro_01test'), false);
+  assert.equal(isValidPaddleCheckoutUrl('https://example.com/pay'), false);
+  assert.equal(isValidPaddleCheckoutUrl('https://paddle.com/'), false);
+  assert.equal(isValidPaddleCheckoutUrl(''), false);
+
+  const validUrl = 'https://buy.paddle.com/product/pro_01earlyaccess';
+
+  // Fail-closed cases: PADDLE_LIVE=true without URL, valid URL without PADDLE_LIVE=true, invalid non-Paddle URL
+  const failClosedCases = [
+    { label: 'live without url', opts: { production: true, paddleLive: true, paddleCheckoutUrl: '' } },
+    { label: 'url without live', opts: { production: true, paddleLive: false, paddleCheckoutUrl: validUrl } },
+    { label: 'live with non-paddle url', opts: { production: true, paddleLive: true, paddleCheckoutUrl: 'https://example.com/buy' } }
+  ];
+  for (const c of failClosedCases) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-v1-closed-'));
+    const r = build(dir, c.opts);
+    assert.equal(r.buyActive, false, `${c.label}: buyActive must be false`);
+    for (const code of ['ar', 'de', 'en']) {
+      const html = fs.readFileSync(path.join(dir, code, 'pricing.html'), 'utf8');
+      assert.doesNotMatch(html, /data-paddle-buy="true"/, `${c.label} (${code}): must not render buy button`);
+      assert.match(html, /data-buy-status="coming-soon"/, `${c.label} (${code}): must render coming soon`);
+    }
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+
+  // Active case: PADDLE_LIVE=true AND valid Paddle checkout link
+  const dirLive = fs.mkdtempSync(path.join(os.tmpdir(), 'site-v1-paddle-live-'));
+  const rLive = build(dirLive, { production: true, paddleLive: true, paddleCheckoutUrl: validUrl });
+  assert.equal(rLive.buyActive, true);
+  for (const L of loadLocales()) {
+    const html = fs.readFileSync(path.join(dirLive, L.locale, 'pricing.html'), 'utf8');
+    assert.doesNotMatch(html, /<script/i);
+    assert.doesNotMatch(html, /data-buy-status="coming-soon"/, `${L.locale}: coming soon must be replaced when Paddle is live`);
+    assert.ok(
+      html.includes(`<a class="btn" href="${validUrl}" rel="noopener noreferrer" data-paddle-buy="true">${L.s.buy_button}</a>`),
+      `${L.locale}: active Paddle buy link missing`
+    );
+  }
+  fs.rmSync(dirLive, { recursive: true, force: true });
 });
 
 test('legal pages: German drafts from legal/de, open owner fields flagged as draft, legal gate blocks when [OWNER remains', () => {
