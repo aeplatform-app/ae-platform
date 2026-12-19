@@ -84,11 +84,18 @@ function nav(L, page) {
   return items.map(([p, t]) => `<a href="${p}.html"${p === page ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('');
 }
 
+function langMenu(L, locales, page) {
+  // No-JS language menu (CSP-safe): native names, current language first.
+  const cur = locales.find((x) => x.locale === L.locale);
+  const items = locales.map((x) => `<li><a href="../${x.locale}/${page}.html" hreflang="${x.locale}" lang="${x.locale}"${x.locale === L.locale ? ' aria-current="true"' : ''}>${esc(x.nativeName)}</a></li>`).join('');
+  return `<details class="langmenu"><summary aria-label="Language">🌐 ${esc(cur ? cur.nativeName : L.locale)}</summary><ul>${items}</ul></details>`;
+}
+
 function footer(L, locales, page) {
   const s = L.s;
   const legal = [['privacy', legalTitle(s, 'privacy')], ['terms', legalTitle(s, 'terms')], ['refund', legalTitle(s, 'refund')], ['imprint', legalTitle(s, 'imprint')]]
     .map(([p, t]) => `<a href="${p}.html">${esc(t)}</a>`).join(' · ');
-  const langs = locales.map((x) => `<a href="../${x.locale}/${page}.html" hreflang="${x.locale}" lang="${x.locale}" title="${esc(x.nativeName)}">${x.locale}</a>`).join(' ');
+  const langs = locales.map((x) => `<a href="../${x.locale}/${page}.html" hreflang="${x.locale}" lang="${x.locale}" title="${esc(x.nativeName)}">${esc(x.nativeName)}</a>`).join(' · ');
   const mtNote = (L.tier === 'B' || L.tier === 'C')
     ? `<p class="mt-note" data-machine-translated="true" data-locale-tier="${L.tier}">${esc(s.machine_translated_note)}</p>`
     : '';
@@ -117,6 +124,7 @@ const CSS = `:root{--bg:#0b0b10;--fg:#f4f4f6;--muted:#a3a3b2;--accent:#3b82f6;--
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Segoe UI","Noto Sans","Noto Sans Arabic",Arial,sans-serif}
 header,main,footer{max-width:960px;margin:0 auto;padding:16px}header nav{display:flex;flex-wrap:wrap;gap:16px}a{color:var(--fg)}nav a[aria-current]{color:#93c5fd}a:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
 h1{font-size:clamp(28px,6vw,48px);margin:.4em 0}.lead{font-size:1.25em}.muted{color:var(--muted)}.card{background:var(--card);border-radius:12px;padding:24px;max-width:480px}
+.langmenu{position:relative;display:inline-block;margin-inline-start:12px}.langmenu summary{cursor:pointer;list-style:none;padding:6px 10px;border:1px solid #334;border-radius:8px}.langmenu ul{position:absolute;inset-inline-end:0;z-index:10;max-height:60vh;overflow:auto;margin:4px 0 0;padding:8px;list-style:none;background:#111827;border:1px solid #334;border-radius:8px;min-width:180px}.langmenu li a{display:block;padding:4px 8px;text-decoration:none}.langmenu li a[aria-current]{font-weight:700}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .price{font-size:48px;font-weight:700;margin:0}.btn{display:inline-block;background:#1d4ed8;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none}
 .btn.disabled{opacity:.5;cursor:not-allowed}.engines{padding-inline-start:20px}.table{overflow-x:auto}table{border-collapse:collapse;font-size:14px}td,th{border:1px solid #2a2a36;padding:6px;text-align:start;vertical-align:top;overflow-wrap:anywhere}
 footer{color:var(--muted);font-size:14px;border-top:1px solid #2a2a36;margin-top:48px}.langs a{margin-inline-end:6px}.mt-note{font-style:italic}`;
@@ -143,7 +151,7 @@ export function renderPage(L, page, locales, credits, options = {}) {
   const robotsMeta = production ? '' : '<meta name="robots" content="noindex,nofollow">';
   return `<!doctype html><html lang="${L.locale}" dir="${L.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 ${robotsMeta}<title>${esc(title)}</title>${alt}<link rel="stylesheet" href="../site.css"></head>
-<body><header><nav>${nav(L, page)}</nav></header><main>${body(L, page, credits)}</main>${footer(L, locales, page)}</body></html>\n`;
+<body><header><nav>${nav(L, page)}</nav>${langMenu(L, locales, page)}</header><main>${body(L, page, credits)}</main>${footer(L, locales, page)}</body></html>\n`;
 }
 
 export function build(out = OUT, options = {}) {
@@ -151,6 +159,8 @@ export function build(out = OUT, options = {}) {
   const locales = loadLocales(), credits = loadCredits();
   fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'site.css'), CSS);
+  // Cloudflare Pages security headers (netlify.toml headers do not apply there).
+  fs.writeFileSync(path.join(out, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n  Content-Security-Policy: default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'none'; connect-src 'none'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'\n${production ? '' : '  X-Robots-Tag: noindex, nofollow\n'}`);
   fs.writeFileSync(
     path.join(out, 'robots.txt'),
     production
