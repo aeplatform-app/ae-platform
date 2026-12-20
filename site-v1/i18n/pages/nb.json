@@ -1,0 +1,26 @@
+{
+  "locale": "nb",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "coordination/OWNER_DECISIONS.md",
+    "i18n/website-g2/en.json"
+  ],
+  "note": "UI labels only. Legal page bodies (privacy, terms, imprint, refund) are authoritative in German and not translated here.",
+  "strings": {
+    "pricing_title": "Priser",
+    "price_launch": "Lanseringspris (Fase 1): 29 € — engangskjøp, intet abonnement, gratis oppdateringer",
+    "price_regular": "Planlagte fremtidige trinn med nye funksjoner: 49 € og deretter 79 € (nåværende lanseringspris er kun 29 €)",
+    "buy_button": "Kjøp UAOS Music",
+    "download_title": "Last ned",
+    "download_windows": "Last ned for Windows",
+    "coming_soon": "Kommer snart",
+    "privacy_title": "Personvernerklæring",
+    "terms_title": "Bruksvilkår",
+    "imprint_title": "Utgiverinformasjon",
+    "refund_title": "Angrerett og refusjon",
+    "attributions_title": "Krediteringer og lisenser",
+    "attributions_intro": "UAOS Music bruker åpent lisensierte lydopptak. Hver kilde og dens lisens er oppført nedenfor.",
+    "machine_translated_note": "Denne siden er maskinoversatt."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "locale": "hi",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "coordination/OWNER_DECISIONS.md",
+    "i18n/website-g2/en.json"
+  ],
+  "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
+  "strings": {
+    "pricing_title": "मूल्य",
+    "price_launch": "लॉन्च मूल्य (चरण 1): 29 € — एक बार की खरीद, कोई सब्सक्रिप्शन नहीं, मुफ़्त अपडेट",
+    "price_regular": "नई सुविधाओं के साथ नियोजित आगामी चरण: 49 € और फिर 79 € (वर्तमान लॉन्च मूल्य केवल 29 €)",
+    "buy_button": "UAOS Music खरीदें",
+    "download_title": "डाउनलोड",
+    "download_windows": "Windows के लिए डाउनलोड करें",
+    "coming_soon": "जल्द आ रहा है",
+    "privacy_title": "गोपनीयता नीति",
+    "terms_title": "उपयोग की शर्तें",
+    "imprint_title": "प्रकाशक जानकारी",
+    "refund_title": "निरस्तीकरण और धनवापसी",
+    "attributions_title": "स्रोत और लाइसेंस",
+    "attributions_intro": "UAOS Music खुले लाइसेंस वाली ध्वनि रिकॉर्डिंग का उपयोग करता है। हर स्रोत और उसका लाइसेंस नीचे दिया गया है।",
+    "machine_translated_note": "यह पृष्ठ मशीन द्वारा अनुवादित है।"
+  }
+}

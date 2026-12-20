@@ -1,0 +1,23 @@
+{
+  "locale": "ur",
+  "dir": "rtl",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "https://aeplatform.app/en-us/products/uaos-music/",
+    "https://aeplatform.app/en-gb/contact/"
+  ],
+  "strings": {
+    "brand_title": "AE Platform & UAOS Music",
+    "location": "نیورمبرگ، جرمنی",
+    "contact_email": "admin@aeplatform.app",
+    "tagline_one_app": "ایک ایپ۔ تین ایڈیشن۔ ایک ایجنٹ۔",
+    "tagline_unified_agent": "ایک متحد میوزک ایجنٹ۔",
+    "overview": "ایک ذہین ورک اسپیس MIDI مرمت، ارینجمنٹ، صوتی ان پٹ، تجزیے اور برآمد کو مربوط کرتی ہے — ایک میوزک ایجنٹ کے ذریعے جو تمام تخلیقی ٹولز کو ایک جگہ ہم آہنگ کرتا ہے۔",
+    "engine_music_agent": "میوزک ایجنٹ",
+    "engine_midi_rescue": "MIDI ریسکیو انجن",
+    "engine_arrange_mode": "ارینج موڈ",
+    "engine_vocal_input": "ووکل ان پٹ انجن",
+    "engine_analysis_export": "تجزیہ / برآمد / پروجیکٹ ورک فلو",
+    "deliverables_summary": "UAOS Music ایک مربوط Windows ڈیسک ٹاپ ایپلیکیشن کے طور پر تیار کیا گیا ہے جو تصدیق شدہ Standard MIDI، پیش نظارہ آڈیو، اسٹمز اور ملٹی ٹریک پروجیکٹ آرکائیوز فراہم کرتا ہے۔"
+  }
+}

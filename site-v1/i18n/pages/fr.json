@@ -1,0 +1,26 @@
+{
+  "locale": "fr",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "coordination/OWNER_DECISIONS.md",
+    "i18n/website-g2/en.json"
+  ],
+  "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
+  "strings": {
+    "pricing_title": "Tarifs",
+    "price_launch": "Prix de lancement (Phase 1) : 29 € — achat unique, sans abonnement, mises à jour gratuites",
+    "price_regular": "Paliers prévus avec les nouvelles fonctionnalités : 49 € puis 79 € (prix de lancement actuel : 29 € uniquement)",
+    "buy_button": "Acheter UAOS Music",
+    "download_title": "Téléchargement",
+    "download_windows": "Télécharger pour Windows",
+    "coming_soon": "Bientôt disponible",
+    "privacy_title": "Politique de confidentialité",
+    "terms_title": "Conditions d'utilisation",
+    "imprint_title": "Mentions légales",
+    "refund_title": "Rétractation et remboursement",
+    "attributions_title": "Crédits et licences",
+    "attributions_intro": "UAOS Music utilise des enregistrements sonores sous licence libre. Chaque source et sa licence sont indiquées ci-dessous.",
+    "machine_translated_note": "Cette page est traduite automatiquement."
+  }
+}

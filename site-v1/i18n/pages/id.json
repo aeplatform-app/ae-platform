@@ -1,0 +1,26 @@
+{
+  "locale": "id",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "coordination/OWNER_DECISIONS.md",
+    "i18n/website-g2/en.json"
+  ],
+  "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
+  "strings": {
+    "pricing_title": "Harga",
+    "price_launch": "Harga peluncuran (Fase 1): 29 € — pembelian sekali bayar, tanpa langganan, pembaruan gratis",
+    "price_regular": "Tahap harga mendatang yang direncanakan dengan fitur baru: 49 € lalu 79 € (harga peluncuran saat ini hanya 29 €)",
+    "buy_button": "Beli UAOS Music",
+    "download_title": "Unduh",
+    "download_windows": "Unduh untuk Windows",
+    "coming_soon": "Segera hadir",
+    "privacy_title": "Kebijakan Privasi",
+    "terms_title": "Ketentuan Penggunaan",
+    "imprint_title": "Informasi Penerbit",
+    "refund_title": "Pembatalan dan Pengembalian Dana",
+    "attributions_title": "Sumber dan lisensi",
+    "attributions_intro": "UAOS Music menggunakan rekaman suara berlisensi terbuka. Setiap sumber dan lisensinya tercantum di bawah ini.",
+    "machine_translated_note": "Halaman ini diterjemahkan secara otomatis."
+  }
+}

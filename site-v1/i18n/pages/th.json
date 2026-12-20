@@ -1,0 +1,26 @@
+{
+  "locale": "th",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "coordination/OWNER_DECISIONS.md",
+    "i18n/website-g2/en.json"
+  ],
+  "note": "UI labels only. Legal page bodies (privacy, terms, imprint, refund) are authoritative in German and not translated here.",
+  "strings": {
+    "pricing_title": "ราคา",
+    "price_launch": "ราคาเปิดตัว (ระยะที่ 1): 29 € — ซื้อครั้งเดียว ไม่มีการสมัครสมาชิก อัปเดตฟรี",
+    "price_regular": "ช่วงราคาที่วางแผนไว้เมื่อเพิ่มฟีเจอร์ใหม่: 49 € และถัดไป 79 € (ราคาเปิดตัวปัจจุบันเพียง 29 € เท่านั้น)",
+    "buy_button": "ซื้อ UAOS Music",
+    "download_title": "ดาวน์โหลด",
+    "download_windows": "ดาวน์โหลดสำหรับ Windows",
+    "coming_soon": "เร็ว ๆ นี้",
+    "privacy_title": "นโยบายความเป็นส่วนตัว",
+    "terms_title": "ข้อกำหนดการใช้งาน",
+    "imprint_title": "ข้อมูลผู้เผยแพร่",
+    "refund_title": "การยกเลิกและการคืนเงิน",
+    "attributions_title": "เครดิตและสัญญาอนุญาต",
+    "attributions_intro": "UAOS Music ใช้ไฟล์บันทึกเสียงที่มีสัญญาอนุญาตแบบเปิด แหล่งที่มาและสัญญาอนุญาตทั้งหมดแสดงอยู่ด้านล่าง",
+    "machine_translated_note": "หน้านี้แปลด้วยระบบแปลภาษาอัตโนมัติ"
+  }
+}

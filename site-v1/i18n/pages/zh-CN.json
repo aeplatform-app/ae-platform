@@ -1,0 +1,26 @@
+{
+  "locale": "zh-CN",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "coordination/OWNER_DECISIONS.md",
+    "i18n/website-g2/en.json"
+  ],
+  "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
+  "strings": {
+    "pricing_title": "价格",
+    "price_launch": "首发价（第 1 阶段）：29 € — 一次性买断，无订阅，免费更新",
+    "price_regular": "随新功能推出的计划定价阶段：49 €，之后 79 €（当前首发价仅为 29 €）",
+    "buy_button": "购买 UAOS Music",
+    "download_title": "下载",
+    "download_windows": "下载 Windows 版",
+    "coming_soon": "即将推出",
+    "privacy_title": "隐私政策",
+    "terms_title": "使用条款",
+    "imprint_title": "版权信息",
+    "refund_title": "撤销与退款",
+    "attributions_title": "来源与许可",
+    "attributions_intro": "UAOS Music 使用开放许可的录音素材。每个来源及其许可证列于下方。",
+    "machine_translated_note": "本页面由机器翻译。"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "locale": "ta",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "https://aeplatform.app/en-us/products/uaos-music/",
+    "https://aeplatform.app/en-gb/contact/"
+  ],
+  "strings": {
+    "brand_title": "AE Platform மற்றும் UAOS Music",
+    "location": "நியூரம்பெர்க், ஜெர்மனி",
+    "contact_email": "admin@aeplatform.app",
+    "tagline_one_app": "ஒரு செயலி. மூன்று பதிப்புகள். ஒரு முகவர்.",
+    "tagline_unified_agent": "ஒருங்கிணைந்த இசை முகவர்.",
+    "overview": "ஒரு நுண்ணறிவுப் பணியிடம் MIDI பழுதுபார்ப்பு, இசையமைப்பு, குரல் உள்ளீடு, பகுப்பாய்வு மற்றும் ஏற்றுமதியை ஒருங்கிணைக்கிறது — அனைத்து படைப்புக் கருவிகளையும் ஒரே இடத்தில் இணைக்கும் ஒரே இசை முகவருடன்.",
+    "engine_music_agent": "இசை முகவர்",
+    "engine_midi_rescue": "MIDI மீட்பு இயந்திரம்",
+    "engine_arrange_mode": "இசையமைப்பு பயன்முறை",
+    "engine_vocal_input": "குரல் உள்ளீட்டு இயந்திரம்",
+    "engine_analysis_export": "பகுப்பாய்வு / ஏற்றுமதி / திட்டப் பணிப்பாய்வு",
+    "deliverables_summary": "UAOS Music என்பது சரிபார்க்கப்பட்ட Standard MIDI கோப்புகள், முன்னோட்ட ஒலி, தனித்தனி தடங்கள் (stems) மற்றும் பல-தட திட்டக் காப்பகங்களை வழங்கும் ஒருங்கிணைந்த Windows டெஸ்க்டாப் செயலியாக உருவாக்கப்பட்டுள்ளது."
+  }
+}

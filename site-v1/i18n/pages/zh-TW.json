@@ -1,0 +1,26 @@
+{
+  "locale": "zh-TW",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "coordination/OWNER_DECISIONS.md",
+    "i18n/website-g2/en.json"
+  ],
+  "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
+  "strings": {
+    "pricing_title": "價格",
+    "price_launch": "首發價（第 1 階段）：29 € — 一次性買斷，無訂閱，免費更新",
+    "price_regular": "隨新功能推出的計畫定價階段：49 €，之後 79 €（目前首發價僅為 29 €）",
+    "buy_button": "購買 UAOS Music",
+    "download_title": "下載",
+    "download_windows": "下載 Windows 版",
+    "coming_soon": "即將推出",
+    "privacy_title": "隱私權政策",
+    "terms_title": "使用條款",
+    "imprint_title": "版權資訊",
+    "refund_title": "撤銷與退款",
+    "attributions_title": "來源與授權",
+    "attributions_intro": "UAOS Music 使用開放授權的錄音素材。每個來源及其授權條款列於下方。",
+    "machine_translated_note": "本頁面由機器翻譯。"
+  }
+}

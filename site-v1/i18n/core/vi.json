@@ -1,0 +1,23 @@
+{
+  "locale": "vi",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "https://aeplatform.app/en-us/products/uaos-music/",
+    "https://aeplatform.app/en-gb/contact/"
+  ],
+  "strings": {
+    "brand_title": "AE Platform & UAOS Music",
+    "location": "Nuremberg, Đức",
+    "contact_email": "admin@aeplatform.app",
+    "tagline_one_app": "Một ứng dụng. Ba phiên bản. Một trợ lý.",
+    "tagline_unified_agent": "Một Trợ lý Âm nhạc hợp nhất.",
+    "overview": "Một không gian làm việc thông minh điều phối việc sửa lỗi MIDI, hòa âm, nhập giọng hát, phân tích và xuất tệp — với một Trợ lý Âm nhạc kết nối mọi công cụ sáng tạo tại một nơi.",
+    "engine_music_agent": "Trợ lý Âm nhạc",
+    "engine_midi_rescue": "Bộ máy Khôi phục MIDI",
+    "engine_arrange_mode": "Chế độ Hòa âm",
+    "engine_vocal_input": "Bộ máy Nhập Giọng hát",
+    "engine_analysis_export": "Quy trình Phân tích / Xuất tệp / Dự án",
+    "deliverables_summary": "UAOS Music được xây dựng như một ứng dụng máy tính để bàn Windows tích hợp, xuất ra tệp Standard MIDI đã xác minh, âm thanh xem trước, các track tách rời (stems) và kho lưu trữ dự án đa rãnh."
+  }
+}

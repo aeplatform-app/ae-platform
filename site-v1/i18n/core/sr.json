@@ -1,0 +1,23 @@
+{
+  "locale": "sr",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "https://aeplatform.app/en-us/products/uaos-music/",
+    "https://aeplatform.app/en-gb/contact/"
+  ],
+  "strings": {
+    "brand_title": "AE Platform и UAOS Music",
+    "location": "Нирнберг, Немачка",
+    "contact_email": "admin@aeplatform.app",
+    "tagline_one_app": "Једна апликација. Три издања. Један агент.",
+    "tagline_unified_agent": "Један обједињени музички агент.",
+    "overview": "Један интелигентни радни простор координира поправку MIDI фајлова, аранжирање, гласовни унос, анализу и извоз — са једним музичким агентом који обједињује све креативне алате на једном месту.",
+    "engine_music_agent": "Музички агент",
+    "engine_midi_rescue": "Погон за спасавање MIDI-ја",
+    "engine_arrange_mode": "Режим аранжирања",
+    "engine_vocal_input": "Погон за гласовни унос",
+    "engine_analysis_export": "Ток рада Анализа / Извоз / Пројекат",
+    "deliverables_summary": "UAOS Music је направљена као интегрисана десктоп апликација за Windows која испоручује проверене Standard MIDI фајлове, аудио преглед, одвојене канале (stems) и вишеканалне архиве пројеката."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "locale": "hr",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "coordination/OWNER_DECISIONS.md",
+    "i18n/website-g2/en.json"
+  ],
+  "note": "UI labels only. Legal page bodies (privacy, terms, imprint, refund) are authoritative in German and not translated here.",
+  "strings": {
+    "pricing_title": "Cijene",
+    "price_launch": "Uvodna cijena (Faza 1): 29 € — jednokratna kupnja, bez pretplate, besplatna ažuriranja",
+    "price_regular": "Planirane buduće faze s novim značajkama: 49 € pa zatim 79 € (trenutna uvodna cijena je samo 29 €)",
+    "buy_button": "Kupi UAOS Music",
+    "download_title": "Preuzimanje",
+    "download_windows": "Preuzmi za Windows",
+    "coming_soon": "Uskoro",
+    "privacy_title": "Pravila privatnosti",
+    "terms_title": "Uvjeti korištenja",
+    "imprint_title": "Impresum",
+    "refund_title": "Odustajanje i povrat novca",
+    "attributions_title": "Izvori i licence",
+    "attributions_intro": "UAOS Music koristi zvučne snimke s otvorenim licencama. Svaki izvor i njegova licenca navedeni su u nastavku.",
+    "machine_translated_note": "Ova je stranica strojno prevedena."
+  }
+}

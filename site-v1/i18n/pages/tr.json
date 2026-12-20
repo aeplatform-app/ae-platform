@@ -1,0 +1,26 @@
+{
+  "locale": "tr",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "coordination/OWNER_DECISIONS.md",
+    "i18n/website-g2/en.json"
+  ],
+  "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
+  "strings": {
+    "pricing_title": "Fiyatlar",
+    "price_launch": "Lansman fiyatı (Aşama 1): 29 € — tek seferlik satın alma, abonelik yok, ücretsiz güncellemeler",
+    "price_regular": "Yeni özelliklerle planlanan fiyat aşamaları: 49 € ve ardından 79 € (mevcut lansman fiyatı yalnızca 29 €)",
+    "buy_button": "UAOS Music satın al",
+    "download_title": "İndir",
+    "download_windows": "Windows için indir",
+    "coming_soon": "Çok yakında",
+    "privacy_title": "Gizlilik Politikası",
+    "terms_title": "Kullanım Koşulları",
+    "imprint_title": "Künye",
+    "refund_title": "Cayma ve İade",
+    "attributions_title": "Kaynaklar ve lisanslar",
+    "attributions_intro": "UAOS Music açık lisanslı ses kayıtları kullanır. Her kaynak ve lisansı aşağıda listelenmiştir.",
+    "machine_translated_note": "Bu sayfa makine çevirisi ile oluşturulmuştur."
+  }
+}

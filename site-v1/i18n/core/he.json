@@ -1,0 +1,23 @@
+{
+  "locale": "he",
+  "dir": "rtl",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "https://aeplatform.app/en-us/products/uaos-music/",
+    "https://aeplatform.app/en-gb/contact/"
+  ],
+  "strings": {
+    "brand_title": "AE Platform ו-UAOS Music",
+    "location": "נירנברג, גרמניה",
+    "contact_email": "admin@aeplatform.app",
+    "tagline_one_app": "אפליקציה אחת. שלוש מהדורות. סוכן אחד.",
+    "tagline_unified_agent": "סוכן מוזיקה מאוחד אחד.",
+    "overview": "סביבת עבודה חכמה אחת מתאמת תיקון MIDI, עיבוד, קלט קולי, ניתוח וייצוא — באמצעות סוכן מוזיקה אחד שמרכז את כל הכלים היצירתיים במקום אחד.",
+    "engine_music_agent": "סוכן המוזיקה",
+    "engine_midi_rescue": "מנוע שיקום MIDI",
+    "engine_arrange_mode": "מצב עיבוד",
+    "engine_vocal_input": "מנוע קלט קולי",
+    "engine_analysis_export": "תהליך עבודה של ניתוח / ייצוא / פרויקט",
+    "deliverables_summary": "UAOS Music בנויה כיישום שולחן עבודה משולב ל-Windows המספק קובצי Standard MIDI מאומתים, שמע לתצוגה מקדימה, ערוצים מופרדים (Stems) וארכיוני פרויקטים מרובי ערוצים."
+  }
+}

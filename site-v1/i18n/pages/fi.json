@@ -1,0 +1,26 @@
+{
+  "locale": "fi",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "coordination/OWNER_DECISIONS.md",
+    "i18n/website-g2/en.json"
+  ],
+  "note": "UI labels only. Legal page bodies (privacy, terms, imprint, refund) are authoritative in German and not translated here.",
+  "strings": {
+    "pricing_title": "Hinnoittelu",
+    "price_launch": "Julkaisuhinta (Vaihe 1): 29 € — kertaostos, ei tilausta, ilmaiset päivitykset",
+    "price_regular": "Suunnitellut tulevat hintavaiheet uusien ominaisuuksien myötä: 49 € ja myöhemmin 79 € (nykyinen julkaisuhinta vain 29 €)",
+    "buy_button": "Osta UAOS Music",
+    "download_title": "Lataa",
+    "download_windows": "Lataa Windowsille",
+    "coming_soon": "Tulossa pian",
+    "privacy_title": "Tietosuojakäytäntö",
+    "terms_title": "Käyttöehdot",
+    "imprint_title": "Julkaisijatiedot",
+    "refund_title": "Peruuttaminen ja hyvitykset",
+    "attributions_title": "Lähteet ja lisenssit",
+    "attributions_intro": "UAOS Music käyttää avoimesti lisensoituja äänitallenteita. Jokainen lähde ja sen lisenssi on lueteltu alla.",
+    "machine_translated_note": "Tämä sivu on konekäännetty."
+  }
+}

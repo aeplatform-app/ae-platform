@@ -1,0 +1,26 @@
+{
+  "locale": "ro",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "coordination/OWNER_DECISIONS.md",
+    "i18n/website-g2/en.json"
+  ],
+  "note": "UI labels only. Legal page bodies (privacy, terms, imprint, refund) are authoritative in German and not translated here.",
+  "strings": {
+    "pricing_title": "Prețuri",
+    "price_launch": "Preț de lansare (Faza 1): 29 € — achiziție unică, fără abonament, actualizări gratuite",
+    "price_regular": "Etape viitoare planificate odată cu funcții noi: 49 € și apoi 79 € (prețul actual de lansare este doar 29 €)",
+    "buy_button": "Cumpără UAOS Music",
+    "download_title": "Descărcare",
+    "download_windows": "Descarcă pentru Windows",
+    "coming_soon": "În curând",
+    "privacy_title": "Politica de confidențialitate",
+    "terms_title": "Termeni de utilizare",
+    "imprint_title": "Informații legale",
+    "refund_title": "Retragere și rambursări",
+    "attributions_title": "Surse și licențe",
+    "attributions_intro": "UAOS Music utilizează înregistrări sonore cu licențe deschise. Fiecare sursă și licența sa sunt enumerate mai jos.",
+    "machine_translated_note": "Această pagină este tradusă automat."
+  }
+}

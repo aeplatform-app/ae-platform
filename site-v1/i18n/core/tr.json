@@ -1,0 +1,23 @@
+{
+  "locale": "tr",
+  "dir": "ltr",
+  "site": "https://aeplatform.app",
+  "source_urls": [
+    "https://aeplatform.app/en-us/products/uaos-music/",
+    "https://aeplatform.app/en-gb/contact/"
+  ],
+  "strings": {
+    "brand_title": "AE Platform & UAOS Music",
+    "location": "Nürnberg, Almanya",
+    "contact_email": "admin@aeplatform.app",
+    "tagline_one_app": "Tek uygulama. Üç sürüm. Tek ajan.",
+    "tagline_unified_agent": "Tek birleşik Müzik Ajanı.",
+    "overview": "Tek bir akıllı çalışma alanı; MIDI onarımı, düzenleme, sesli giriş, analiz ve dışa aktarma işlemlerini tüm yaratıcı araçları tek noktada birleştiren tek bir Müzik Ajanı ile koordine eder.",
+    "engine_music_agent": "Müzik Ajanı",
+    "engine_midi_rescue": "MIDI Kurtarma Motoru",
+    "engine_arrange_mode": "Düzenleme Modu",
+    "engine_vocal_input": "Sesli Giriş Motoru",
+    "engine_analysis_export": "Analiz / Dışa Aktarma / Proje iş akışı",
+    "deliverables_summary": "UAOS Music, doğrulanmış Standart MIDI, önizleme sesi, stem kanalları ve çok kanallı proje arşivleri sunan tümleşik bir Windows masaüstü uygulaması olarak geliştirilmiştir."
+  }
+}
