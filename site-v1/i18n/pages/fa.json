@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
   "strings": {
     "pricing_title": "قیمت‌ها",
-    "price_launch": "قیمت عرضه: 29 €",
-    "price_regular": "قیمت عادی پس از عرضه: 39 €",
+    "price_launch": "قیمت راه‌اندازی (مرحله ۱): 29 € — خرید یک‌باره، بدون اشتراک، به‌روزرسانی‌های رایگان",
+    "price_regular": "مراحل قیمتی برنامه‌ریزی‌شده با ویژگی‌های جدید: 49 € و سپس 79 € (قیمت فعلی راه‌اندازی فقط 29 €)",
     "buy_button": "خرید UAOS Music",
     "download_title": "دانلود",
     "download_windows": "دانلود برای Windows",

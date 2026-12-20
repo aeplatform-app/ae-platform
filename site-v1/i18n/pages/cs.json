@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint, refund) are authoritative in German and not translated here.",
   "strings": {
     "pricing_title": "Ceník",
-    "price_launch": "Zaváděcí cena: 29 €",
-    "price_regular": "Běžná cena po uvedení: 39 €",
+    "price_launch": "Zaváděcí cena (Fáze 1): 29 € — jednorázový nákup, bez předplatného, aktualizace zdarma",
+    "price_regular": "Plánované další fáze s novými funkcemi: 49 € a poté 79 € (aktuální zaváděcí cena je pouze 29 €)",
     "buy_button": "Koupit UAOS Music",
     "download_title": "Stažení",
     "download_windows": "Stáhnout pro Windows",

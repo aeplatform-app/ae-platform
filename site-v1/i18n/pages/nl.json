@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
   "strings": {
     "pricing_title": "Prijzen",
-    "price_launch": "Introductieprijs: 29 €",
-    "price_regular": "Normale prijs na de introductie: 39 €",
+    "price_launch": "Introductieprijs (Fase 1): 29 € — eenmalige aankoop, geen abonnement, gratis updates",
+    "price_regular": "Geplande volgende fasen met nieuwe functies: 49 € en daarna 79 € (huidige introductieprijs is alleen 29 €)",
     "buy_button": "UAOS Music kopen",
     "download_title": "Downloaden",
     "download_windows": "Downloaden voor Windows",

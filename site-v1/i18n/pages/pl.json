@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
   "strings": {
     "pricing_title": "Cennik",
-    "price_launch": "Cena na start: 29 €",
-    "price_regular": "Cena regularna po premierze: 39 €",
+    "price_launch": "Cena premierowa (Etap 1): 29 € — jednorazowy zakup, bez subskrypcji, darmowe aktualizacje",
+    "price_regular": "Planowane kolejne etapy wraz z nowymi funkcjami: 49 € oraz później 79 € (obecna cena premierowa to tylko 29 €)",
     "buy_button": "Kup UAOS Music",
     "download_title": "Pobieranie",
     "download_windows": "Pobierz dla Windows",

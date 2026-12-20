@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint, refund) are authoritative in German and not translated here.",
   "strings": {
     "pricing_title": "Ціни",
-    "price_launch": "Стартова ціна: 29 €",
-    "price_regular": "Звичайна ціна після запуску: 39 €",
+    "price_launch": "Стартова ціна (Етап 1): 29 € — одноразова покупка, без підписки, безкоштовні оновлення",
+    "price_regular": "Заплановані наступні етапи з новими функціями: 49 € і далі 79 € (поточна стартова ціна — лише 29 €)",
     "buy_button": "Придбати UAOS Music",
     "download_title": "Завантаження",
     "download_windows": "Завантажити для Windows",

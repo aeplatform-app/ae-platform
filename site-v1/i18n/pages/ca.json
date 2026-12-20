@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint, refund) are authoritative in German and not translated here.",
   "strings": {
     "pricing_title": "Preus",
-    "price_launch": "Preu de llançament: 29 €",
-    "price_regular": "Preu habitual després del llançament: 39 €",
+    "price_launch": "Preu de llançament (Fase 1): 29 € — compra única, sense subscripció, actualitzacions gratuïtes",
+    "price_regular": "Fases futures previstes amb noves funcions: 49 € i després 79 € (preu actual de llançament: només 29 €)",
     "buy_button": "Compra UAOS Music",
     "download_title": "Baixada",
     "download_windows": "Baixa per a Windows",

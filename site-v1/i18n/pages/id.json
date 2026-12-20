@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
   "strings": {
     "pricing_title": "Harga",
-    "price_launch": "Harga peluncuran: 29 €",
-    "price_regular": "Harga normal setelah peluncuran: 39 €",
+    "price_launch": "Harga peluncuran (Fase 1): 29 € — pembelian sekali bayar, tanpa langganan, pembaruan gratis",
+    "price_regular": "Tahap harga mendatang yang direncanakan dengan fitur baru: 49 € lalu 79 € (harga peluncuran saat ini hanya 29 €)",
     "buy_button": "Beli UAOS Music",
     "download_title": "Unduh",
     "download_windows": "Unduh untuk Windows",

@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
   "strings": {
     "pricing_title": "Tarifs",
-    "price_launch": "Prix de lancement : 29 €",
-    "price_regular": "Prix normal après le lancement : 39 €",
+    "price_launch": "Prix de lancement (Phase 1) : 29 € — achat unique, sans abonnement, mises à jour gratuites",
+    "price_regular": "Paliers prévus avec les nouvelles fonctionnalités : 49 € puis 79 € (prix de lancement actuel : 29 € uniquement)",
     "buy_button": "Acheter UAOS Music",
     "download_title": "Téléchargement",
     "download_windows": "Télécharger pour Windows",

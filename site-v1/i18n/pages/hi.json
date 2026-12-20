@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
   "strings": {
     "pricing_title": "मूल्य",
-    "price_launch": "लॉन्च मूल्य: 29 €",
-    "price_regular": "लॉन्च के बाद सामान्य मूल्य: 39 €",
+    "price_launch": "लॉन्च मूल्य (चरण 1): 29 € — एक बार की खरीद, कोई सब्सक्रिप्शन नहीं, मुफ़्त अपडेट",
+    "price_regular": "नई सुविधाओं के साथ नियोजित आगामी चरण: 49 € और फिर 79 € (वर्तमान लॉन्च मूल्य केवल 29 €)",
     "buy_button": "UAOS Music खरीदें",
     "download_title": "डाउनलोड",
     "download_windows": "Windows के लिए डाउनलोड करें",

@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
   "strings": {
     "pricing_title": "価格",
-    "price_launch": "発売記念価格: 29 €",
-    "price_regular": "発売後の通常価格: 39 €",
+    "price_launch": "リリース価格（フェーズ1）：29 € — 買い切り・サブスクリプションなし・アップデート無料",
+    "price_regular": "新機能追加に伴う今後の予定価格：49 €、その後 79 €（現在のリリース価格は 29 € のみ）",
     "buy_button": "UAOS Music を購入",
     "download_title": "ダウンロード",
     "download_windows": "Windows 版をダウンロード",

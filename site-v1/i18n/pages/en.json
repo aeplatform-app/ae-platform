@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
   "strings": {
     "pricing_title": "Pricing",
-    "price_launch": "Launch price: 29 €",
-    "price_regular": "Regular price after launch: 39 €",
+    "price_launch": "Launch price (Phase 1): 29 € — one-time purchase, no subscription, free updates",
+    "price_regular": "Planned future phases with new features: 49 € then 79 € (current launch price is 29 € only)",
     "buy_button": "Buy UAOS Music",
     "download_title": "Download",
     "download_windows": "Download for Windows",

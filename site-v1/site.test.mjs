@@ -198,16 +198,22 @@ test('visible machine-translation note appears in footer for Tier B/C and is omi
   }
 });
 
-test('owner decisions: one product, 29 € launch / 39 € regular; buy and download stay disabled until Paddle and a signed build exist', () => {
+test('owner decisions (2026-12-20): one product, 29 € launch (Phase 1 active only), 49 € / 79 € planned phases, no 39 € conflict, buy & download stay disabled', () => {
   for (const out of [outPreview, outProd]) {
     const de = fs.readFileSync(path.join(out, 'de', 'pricing.html'), 'utf8');
-    assert.match(de, /29 €/);
-    assert.match(de, /39 €/);
+    assert.match(de, /<p class="price">29 €<\/p>/);
+    assert.match(de, /49 €/);
+    assert.match(de, /79 €/);
+    assert.doesNotMatch(de, /39 €/);
     assert.match(de, /aria-disabled="true">UAOS Music kaufen/);
     for (const L of loadLocales()) {
       const idx = fs.readFileSync(path.join(out, L.locale, 'index.html'), 'utf8');
       assert.ok(!idx.includes(L.s.tagline_one_app), `${L.locale}: old "three editions" tagline must not appear`);
       const pr = fs.readFileSync(path.join(out, L.locale, 'pricing.html'), 'utf8');
+      assert.match(pr, /<p class="price">29 €<\/p>/, `${L.locale}: active launch price must remain 29 € only`);
+      assert.match(pr, /49 €/, `${L.locale}: Phase 2 price 49 € missing`);
+      assert.match(pr, /79 €/, `${L.locale}: Phase 3 price 79 € missing`);
+      assert.doesNotMatch(pr, /39 €/, `${L.locale}: superseded 39 € price must not appear`);
       assert.match(pr, /aria-disabled="true"/, `${L.locale}: buy button must stay disabled`);
       const dl = fs.readFileSync(path.join(out, L.locale, 'download.html'), 'utf8');
       assert.match(dl, /aria-disabled="true"/, `${L.locale}: download button must stay disabled`);
@@ -342,4 +348,6 @@ test('normal CTA and navigation text meet the intended contrast threshold on the
   assert.ok(ratio('93c5fd', '0b0b10') >= 4.5);
   assert.ok(ratio('a3a3b2', '0b0b10') >= 4.5);
   assert.match(css, /focus-visible/);
+  assert.match(css, /max-width:calc\(100vw - 32px\)/);
+  assert.match(css, /@media \(max-width:600px\)\{\.langmenu\{margin-inline-start:0\}\.langmenu ul\{inset-inline-end:auto;inset-inline-start:0\}\}/);
 });

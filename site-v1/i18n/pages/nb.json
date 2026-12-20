@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint, refund) are authoritative in German and not translated here.",
   "strings": {
     "pricing_title": "Priser",
-    "price_launch": "Lanseringspris: 29 €",
-    "price_regular": "Ordinær pris etter lansering: 39 €",
+    "price_launch": "Lanseringspris (Fase 1): 29 € — engangskjøp, intet abonnement, gratis oppdateringer",
+    "price_regular": "Planlagte fremtidige trinn med nye funksjoner: 49 € og deretter 79 € (nåværende lanseringspris er kun 29 €)",
     "buy_button": "Kjøp UAOS Music",
     "download_title": "Last ned",
     "download_windows": "Last ned for Windows",

@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
   "strings": {
     "pricing_title": "价格",
-    "price_launch": "首发价：29 €",
-    "price_regular": "首发后正常价：39 €",
+    "price_launch": "首发价（第 1 阶段）：29 € — 一次性买断，无订阅，免费更新",
+    "price_regular": "随新功能推出的计划定价阶段：49 €，之后 79 €（当前首发价仅为 29 €）",
     "buy_button": "购买 UAOS Music",
     "download_title": "下载",
     "download_windows": "下载 Windows 版",

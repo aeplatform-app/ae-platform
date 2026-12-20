@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
   "strings": {
     "pricing_title": "قیمتیں",
-    "price_launch": "لانچ قیمت: 29 €",
-    "price_regular": "لانچ کے بعد عام قیمت: 39 €",
+    "price_launch": "لانچ قیمت (مرحلہ 1): 29 € — ایک بار خریداری، کوئی سبسکرپشن نہیں، مفت اپ ڈیٹس",
+    "price_regular": "نئی خصوصیات کے ساتھ متوقع قیمت کے مراحل: 49 € اور پھر 79 € (موجودہ لانچ قیمت صرف 29 €)",
     "buy_button": "UAOS Music خریدیں",
     "download_title": "ڈاؤن لوڈ",
     "download_windows": "Windows کے لیے ڈاؤن لوڈ کریں",

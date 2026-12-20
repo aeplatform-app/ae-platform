@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint, refund) are authoritative in German and not translated here.",
   "strings": {
     "pricing_title": "ราคา",
-    "price_launch": "ราคาเปิดตัว: 29 €",
-    "price_regular": "ราคาปกติหลังเปิดตัว: 39 €",
+    "price_launch": "ราคาเปิดตัว (ระยะที่ 1): 29 € — ซื้อครั้งเดียว ไม่มีการสมัครสมาชิก อัปเดตฟรี",
+    "price_regular": "ช่วงราคาที่วางแผนไว้เมื่อเพิ่มฟีเจอร์ใหม่: 49 € และถัดไป 79 € (ราคาเปิดตัวปัจจุบันเพียง 29 € เท่านั้น)",
     "buy_button": "ซื้อ UAOS Music",
     "download_title": "ดาวน์โหลด",
     "download_windows": "ดาวน์โหลดสำหรับ Windows",

@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint, refund) are authoritative in German and not translated here.",
   "strings": {
     "pricing_title": "Cijene",
-    "price_launch": "Uvodna cijena: 29 €",
-    "price_regular": "Redovna cijena nakon pokretanja: 39 €",
+    "price_launch": "Uvodna cijena (Faza 1): 29 € — jednokratna kupnja, bez pretplate, besplatna ažuriranja",
+    "price_regular": "Planirane buduće faze s novim značajkama: 49 € pa zatim 79 € (trenutna uvodna cijena je samo 29 €)",
     "buy_button": "Kupi UAOS Music",
     "download_title": "Preuzimanje",
     "download_windows": "Preuzmi za Windows",

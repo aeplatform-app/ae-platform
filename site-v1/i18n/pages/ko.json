@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
   "strings": {
     "pricing_title": "가격",
-    "price_launch": "출시 가격: 29 €",
-    "price_regular": "출시 후 정상 가격: 39 €",
+    "price_launch": "출시 가격(1단계): 29 € — 1회 구매, 구독 없음, 무료 업데이트",
+    "price_regular": "새 기능 추가에 따른 예정 가격 단계: 49 € 이후 79 €(현재 출시 가격은 29 €만 적용)",
     "buy_button": "UAOS Music 구매",
     "download_title": "다운로드",
     "download_windows": "Windows용 다운로드",

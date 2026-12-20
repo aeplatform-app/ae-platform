@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
   "strings": {
     "pricing_title": "الأسعار",
-    "price_launch": "سعر الإطلاق: 29 €",
-    "price_regular": "السعر العادي بعد الإطلاق: 39 €",
+    "price_launch": "سعر الإطلاق (المرحلة 1): 29 € — شراء مرة واحدة، بدون اشتراك، والتحديثات مجانية",
+    "price_regular": "تدرّج السعر المخطّط مع الميزات الجديدة: 49 € ثم 79 € (السعر الحالي للإطلاق 29 € فقط)",
     "buy_button": "اشترِ UAOS Music",
     "download_title": "التنزيل",
     "download_windows": "تنزيل لنظام Windows",

@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint, refund) are authoritative in German and not translated here.",
   "strings": {
     "pricing_title": "মূল্য তালিকা",
-    "price_launch": "লঞ্চ মূল্য: 29 €",
-    "price_regular": "লঞ্চের পর নিয়মিত মূল্য: 39 €",
+    "price_launch": "লঞ্চ মূল্য (ধাপ ১): 29 € — এককালীন ক্রয়, কোনো সাবস্ক্রিপশন নেই, বিনামূল্যে আপডেট",
+    "price_regular": "নতুন ফিচারসহ পরিকল্পিত পরবর্তী ধাপ: 49 € এবং পরে 79 € (বর্তমান লঞ্চ মূল্য শুধুমাত্র 29 €)",
     "buy_button": "UAOS Music কিনুন",
     "download_title": "ডাউনলোড",
     "download_windows": "Windows-এর জন্য ডাউনলোড করুন",

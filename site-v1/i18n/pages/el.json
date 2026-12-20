@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint, refund) are authoritative in German and not translated here.",
   "strings": {
     "pricing_title": "Τιμολόγηση",
-    "price_launch": "Τιμή κυκλοφορίας: 29 €",
-    "price_regular": "Κανονική τιμή μετά την κυκλοφορία: 39 €",
+    "price_launch": "Τιμή κυκλοφορίας (Φάση 1): 29 € — εφάπαξ αγορά, χωρίς συνδρομή, δωρεάν ενημερώσεις",
+    "price_regular": "Προγραμματισμένα επόμενα στάδια με νέες λειτουργίες: 49 € και έπειτα 79 € (τρέχουσα τιμή κυκλοφορίας μόνο 29 €)",
     "buy_button": "Αγορά UAOS Music",
     "download_title": "Λήψη",
     "download_windows": "Λήψη για Windows",

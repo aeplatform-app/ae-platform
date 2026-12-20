@@ -9,8 +9,8 @@
   "note": "UI labels only. Legal page bodies (privacy, terms, imprint) need owner/legal review; not translated here.",
   "strings": {
     "pricing_title": "Fiyatlar",
-    "price_launch": "Lansman fiyatı: 29 €",
-    "price_regular": "Lansman sonrası normal fiyat: 39 €",
+    "price_launch": "Lansman fiyatı (Aşama 1): 29 € — tek seferlik satın alma, abonelik yok, ücretsiz güncellemeler",
+    "price_regular": "Yeni özelliklerle planlanan fiyat aşamaları: 49 € ve ardından 79 € (mevcut lansman fiyatı yalnızca 29 €)",
     "buy_button": "UAOS Music satın al",
     "download_title": "İndir",
     "download_windows": "Windows için indir",
